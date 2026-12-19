@@ -5,7 +5,7 @@ import DiscoLights from "@/components/DiscoLights";
 import SceneFX from "@/components/SceneFX";
 import CalendarWidget from "@/components/CalendarWidget";
 import { readEvents, readMenu } from "@/lib/store";
-import { CONTACT_PHOTO, HERO_PHOTO, MENU_PHOTO } from "@/lib/photos";
+import { CONTACT_PHOTO, HERO_PHOTO, SHELF_LOW_PHOTO } from "@/lib/photos";
 import { VENUE } from "@/lib/venue";
 
 export const dynamic = "force-dynamic";
@@ -76,7 +76,7 @@ export default async function Home() {
         <div className="split">
           <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={MENU_PHOTO} alt="Espresso podawane w Schodach" loading="lazy" />
+            <img src={SHELF_LOW_PHOTO} alt="Dolna półka baru Schodów z butelkami do koktajli" loading="lazy" />
           </div>
           <div>
             <h2 className="scene-title">Z karty <em>lokalu</em></h2>

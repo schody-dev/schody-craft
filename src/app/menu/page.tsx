@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MenuBoard from "@/components/MenuBoard";
 import { readMenu } from "@/lib/store";
-import { MENU_PHOTO } from "@/lib/photos";
+import { SHELF_PHOTO } from "@/lib/photos";
 import SceneFX from "@/components/SceneFX";
 export const metadata: Metadata = { title: "Menu" };
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ export default async function Page() {
         </div>
         <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MENU_PHOTO} alt="Espresso podawane w Schodach" loading="lazy" />
+          <img src={SHELF_PHOTO} alt="Półka barowa Schodów z piwami rzemieślniczymi i cydrem" loading="lazy" />
         </div>
       </div>
     </section>
