@@ -1,11 +1,182 @@
 export const MENU_SEED_VERSION = 2;
-export type MenuCategory = "autorskie" | "klasyki" | "klasyki_0" | "mocktaile" | "zestawy" | "wino" | "piwo" | "shoty_likiery" | "softy" | "ciasta" | "na_wynos";
+export type MenuCategory = "kawa_herbata" | "sezonowe" | "autorskie" | "klasyki" | "klasyki_0" | "mocktaile" | "zestawy" | "wino" | "piwo" | "shoty_likiery" | "softy" | "ciasta" | "na_wynos";
 export type MenuItem = {
   id: string; category: MenuCategory; name: string; description: string;
   price: string; is_available: boolean; sort_order: number;
 };
-export const CATEGORIES: { id: MenuCategory; label: string }[] = [{"id": "autorskie", "label": "Autorskie"}, {"id": "klasyki", "label": "Klasyki"}, {"id": "klasyki_0", "label": "Klasyki 0%"}, {"id": "mocktaile", "label": "Mocktaile autorskie"}, {"id": "zestawy", "label": "Zestawy"}, {"id": "wino", "label": "Wino"}, {"id": "piwo", "label": "Piwo"}, {"id": "shoty_likiery", "label": "Shoty i likiery"}, {"id": "softy", "label": "Softy"}, {"id": "ciasta", "label": "Ciasta"}, {"id": "na_wynos", "label": "Na wynos"}];
+export const CATEGORIES: { id: MenuCategory; label: string }[] = [{"id": "kawa_herbata", "label": "Kawa i herbata"}, {"id": "sezonowe", "label": "Sezonowe vol.01"}, {"id": "autorskie", "label": "Autorskie"}, {"id": "klasyki", "label": "Klasyki"}, {"id": "klasyki_0", "label": "Klasyki 0%"}, {"id": "mocktaile", "label": "Mocktaile autorskie"}, {"id": "zestawy", "label": "Zestawy"}, {"id": "wino", "label": "Wino"}, {"id": "piwo", "label": "Piwo"}, {"id": "shoty_likiery", "label": "Shoty i likiery"}, {"id": "softy", "label": "Softy"}, {"id": "ciasta", "label": "Ciasta"}, {"id": "na_wynos", "label": "Na wynos"}];
 export const SEED_MENU: MenuItem[] = [
+ {
+  "id": "espresso",
+  "category": "kawa_herbata",
+  "name": "Espresso",
+  "description": "",
+  "price": "4",
+  "is_available": true,
+  "sort_order": 1
+ },
+ {
+  "id": "espresso-doppio",
+  "category": "kawa_herbata",
+  "name": "Espresso Doppio",
+  "description": "",
+  "price": "7",
+  "is_available": true,
+  "sort_order": 2
+ },
+ {
+  "id": "americano",
+  "category": "kawa_herbata",
+  "name": "Americano",
+  "description": "",
+  "price": "9",
+  "is_available": true,
+  "sort_order": 3
+ },
+ {
+  "id": "cappuccino",
+  "category": "kawa_herbata",
+  "name": "Cappuccino",
+  "description": "",
+  "price": "11",
+  "is_available": true,
+  "sort_order": 4
+ },
+ {
+  "id": "flat-white",
+  "category": "kawa_herbata",
+  "name": "Flat White",
+  "description": "",
+  "price": "12",
+  "is_available": true,
+  "sort_order": 5
+ },
+ {
+  "id": "latte",
+  "category": "kawa_herbata",
+  "name": "Latte",
+  "description": "",
+  "price": "13",
+  "is_available": true,
+  "sort_order": 6
+ },
+ {
+  "id": "przelew",
+  "category": "kawa_herbata",
+  "name": "Przelew",
+  "description": "",
+  "price": "12",
+  "is_available": true,
+  "sort_order": 7
+ },
+ {
+  "id": "matcha-latte",
+  "category": "kawa_herbata",
+  "name": "Matcha Latte",
+  "description": "",
+  "price": "17",
+  "is_available": true,
+  "sort_order": 8
+ },
+ {
+  "id": "kakao",
+  "category": "kawa_herbata",
+  "name": "Kakao",
+  "description": "",
+  "price": "15",
+  "is_available": true,
+  "sort_order": 9
+ },
+ {
+  "id": "herbata",
+  "category": "kawa_herbata",
+  "name": "Herbata",
+  "description": "",
+  "price": "10",
+  "is_available": true,
+  "sort_order": 10
+ },
+ {
+  "id": "herbata-muminki",
+  "category": "kawa_herbata",
+  "name": "Herbata Muminki",
+  "description": "Teministeriet, zapytaj o smaki",
+  "price": "16",
+  "is_available": true,
+  "sort_order": 11
+ },
+ {
+  "id": "napar-lawendowy",
+  "category": "sezonowe",
+  "name": "Napar lawendowy",
+  "description": "napary na równowagę — z klitorią ternateńską",
+  "price": "20",
+  "is_available": true,
+  "sort_order": 12
+ },
+ {
+  "id": "napar-konopny",
+  "category": "sezonowe",
+  "name": "Napar konopny",
+  "description": "napary na równowagę — z domowym syropem truskawkowym",
+  "price": "20",
+  "is_available": true,
+  "sort_order": 13
+ },
+ {
+  "id": "napar-imbirowy",
+  "category": "sezonowe",
+  "name": "Napar imbirowy",
+  "description": "napary na równowagę — z marakują",
+  "price": "20",
+  "is_available": true,
+  "sort_order": 14
+ },
+ {
+  "id": "kakao-funkcjonalne",
+  "category": "sezonowe",
+  "name": "Kakao funkcjonalne",
+  "description": "mikstury na wzmocnienie — z dodatkiem grzybów adaptogennych",
+  "price": "21",
+  "is_available": true,
+  "sort_order": 15
+ },
+ {
+  "id": "przysmak-jesieniary",
+  "category": "sezonowe",
+  "name": "Przysmak Jesieniary",
+  "description": "mikstury na wzmocnienie — rozgrzewające latte z dodatkiem domowego musu dyniowego z mixem przypraw oraz karmelem",
+  "price": "23",
+  "is_available": true,
+  "sort_order": 16
+ },
+ {
+  "id": "cud-miod",
+  "category": "sezonowe",
+  "name": "Cud Miód",
+  "description": "mikstury na wzmocnienie — komfortowa latte z dodatkiem miodu naturalnego oraz cynamonu cejlońskiego",
+  "price": "22",
+  "is_available": true,
+  "sort_order": 17
+ },
+ {
+  "id": "short-zoty",
+  "category": "sezonowe",
+  "name": "Short złoty",
+  "description": "shorty na odporność — na bazie rokitnika",
+  "price": "19",
+  "is_available": true,
+  "sort_order": 18
+ },
+ {
+  "id": "short-burguntowy",
+  "category": "sezonowe",
+  "name": "Short burguntowy",
+  "description": "shorty na odporność — na bazie wiśni",
+  "price": "19",
+  "is_available": true,
+  "sort_order": 19
+ },
  {
   "id": "golden-sour",
   "category": "autorskie",
@@ -13,7 +184,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "rum, miód, białko, rokitnik, tymianek",
   "price": "30",
   "is_available": true,
-  "sort_order": 1
+  "sort_order": 20
  },
  {
   "id": "imbirowy-spritz",
@@ -22,7 +193,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "aperitiv, bitters, domowy syrop imbirowy, prosecco",
   "price": "30",
   "is_available": true,
-  "sort_order": 2
+  "sort_order": 21
  },
  {
   "id": "after-eight",
@@ -31,7 +202,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "espresso, Bottega Gianduia, wódka, mięta",
   "price": "30",
   "is_available": true,
-  "sort_order": 3
+  "sort_order": 22
  },
  {
   "id": "cinnamon-roll-na-ciepo",
@@ -40,7 +211,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "Fireball, sok jabłkowy, cytryna, triple sec, cynamon",
   "price": "30",
   "is_available": true,
-  "sort_order": 4
+  "sort_order": 23
  },
  {
   "id": "cherry-bambi-na-ciepo",
@@ -49,7 +220,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "wiśnia, Jägermeister, domowy syrop malinowy",
   "price": "30",
   "is_available": true,
-  "sort_order": 5
+  "sort_order": 24
  },
  {
   "id": "pear-spice-na-ciepo-0",
@@ -58,7 +229,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "sok gruszkowy, rozmaryn, cytryna, goździk, cynamon",
   "price": "30",
   "is_available": true,
-  "sort_order": 6
+  "sort_order": 25
  },
  {
   "id": "old-cuban",
@@ -67,7 +238,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "rum, prosecco, mięta, limonka, bitters",
   "price": "33",
   "is_available": true,
-  "sort_order": 7
+  "sort_order": 26
  },
  {
   "id": "old-fashioned",
@@ -76,7 +247,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "bourbon, bitters, syrop cukrowy",
   "price": "33",
   "is_available": true,
-  "sort_order": 8
+  "sort_order": 27
  },
  {
   "id": "negroni",
@@ -85,7 +256,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "gin, bitters, vermouth",
   "price": "33",
   "is_available": true,
-  "sort_order": 9
+  "sort_order": 28
  },
  {
   "id": "clover-club",
@@ -94,7 +265,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "gin, vermouth, malina, białko, cytryna",
   "price": "33",
   "is_available": true,
-  "sort_order": 10
+  "sort_order": 29
  },
  {
   "id": "pornstar-martini",
@@ -103,7 +274,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "wódka, marakuja, prosecco, bitters wanilia",
   "price": "32",
   "is_available": true,
-  "sort_order": 11
+  "sort_order": 30
  },
  {
   "id": "moscow-mule",
@@ -112,7 +283,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "rum, piwo imbirowe, limonka",
   "price": "30",
   "is_available": true,
-  "sort_order": 12
+  "sort_order": 31
  },
  {
   "id": "aperol-spritz",
@@ -121,7 +292,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "aperol, prosecco, soda, pomarańcza",
   "price": "30",
   "is_available": true,
-  "sort_order": 13
+  "sort_order": 32
  },
  {
   "id": "gold-margarita",
@@ -130,7 +301,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "tequila złota, miód, cytryna, triple sec",
   "price": "30",
   "is_available": true,
-  "sort_order": 14
+  "sort_order": 33
  },
  {
   "id": "manhattan",
@@ -139,7 +310,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "bourbon, vermouth, bitters",
   "price": "35",
   "is_available": true,
-  "sort_order": 15
+  "sort_order": 34
  },
  {
   "id": "paper-plane",
@@ -148,7 +319,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "bourbon, amaro, aperitiv, cytryna",
   "price": "33",
   "is_available": true,
-  "sort_order": 16
+  "sort_order": 35
  },
  {
   "id": "french-martini",
@@ -157,7 +328,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "Bacardi Razz, vermouth, ananas, malina",
   "price": "30",
   "is_available": true,
-  "sort_order": 17
+  "sort_order": 36
  },
  {
   "id": "penicillin",
@@ -166,7 +337,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "Famous Grouse Smoky Black, Ardbeg 10, imbir, miód",
   "price": "33",
   "is_available": true,
-  "sort_order": 18
+  "sort_order": 37
  },
  {
   "id": "darker-n-stormy",
@@ -175,7 +346,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "rum 0%, limonka, ginger beer",
   "price": "26",
   "is_available": true,
-  "sort_order": 19
+  "sort_order": 38
  },
  {
   "id": "martini-vibrante-floreale-tonic",
@@ -184,7 +355,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "25",
   "is_available": true,
-  "sort_order": 20
+  "sort_order": 39
  },
  {
   "id": "hugo-virgin",
@@ -193,7 +364,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "czarny bez, limonka, prosecco 0%, soda",
   "price": "25",
   "is_available": true,
-  "sort_order": 21
+  "sort_order": 40
  },
  {
   "id": "cuba-libre-virgin",
@@ -202,7 +373,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "rum 0%, limonka, Pepsi",
   "price": "25",
   "is_available": true,
-  "sort_order": 22
+  "sort_order": 41
  },
  {
   "id": "gruszka-i-pietruszka",
@@ -211,7 +382,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "gruszka, limonka, czarny bez, prosecco 0%",
   "price": "26",
   "is_available": true,
-  "sort_order": 23
+  "sort_order": 42
  },
  {
   "id": "virgin-golden-sour",
@@ -220,7 +391,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "rum 0%, miód, białko, rokitnik, tymianek",
   "price": "26",
   "is_available": true,
-  "sort_order": 24
+  "sort_order": 43
  },
  {
   "id": "lavender",
@@ -229,7 +400,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "napar lawendowy, domowy syrop truskawkowy, cytryna, tonic",
   "price": "20",
   "is_available": true,
-  "sort_order": 25
+  "sort_order": 44
  },
  {
   "id": "rose-marry",
@@ -238,7 +409,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "gin 0%, limonka, woda różana, rozmaryn",
   "price": "23",
   "is_available": true,
-  "sort_order": 26
+  "sort_order": 45
  },
  {
   "id": "blue-haze",
@@ -247,7 +418,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "napar konopny, gin 0%, gruszka, limonka, klitoria ternateńska",
   "price": "24",
   "is_available": true,
-  "sort_order": 27
+  "sort_order": 46
  },
  {
   "id": "sakura-punch",
@@ -256,7 +427,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "espresso, cherry blossom tonic, róża",
   "price": "22",
   "is_available": true,
-  "sort_order": 28
+  "sort_order": 47
  },
  {
   "id": "wodka-nemiroff-delicate",
@@ -265,7 +436,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "0,5/0,7 + dzbanek soft",
   "price": "120/180",
   "is_available": true,
-  "sort_order": 29
+  "sort_order": 48
  },
  {
   "id": "rum-bacardi",
@@ -274,7 +445,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "Carta Blanca / Carta Oro / Negra + dzbanek soft",
   "price": "160",
   "is_available": true,
-  "sort_order": 30
+  "sort_order": 49
  },
  {
   "id": "whiskey-bushmills-black-bush",
@@ -283,7 +454,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "0,7 + dzbanek soft",
   "price": "180",
   "is_available": true,
-  "sort_order": 31
+  "sort_order": 50
  },
  {
   "id": "prosecco",
@@ -292,7 +463,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "kieliszek / butelka",
   "price": "20/80",
   "is_available": true,
-  "sort_order": 32
+  "sort_order": 51
  },
  {
   "id": "porto-cruz-tawny",
@@ -301,7 +472,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "kieliszek / butelka",
   "price": "24/140",
   "is_available": true,
-  "sort_order": 33
+  "sort_order": 52
  },
  {
   "id": "lindeman-s-cabernet-sauvignon-shiraz",
@@ -310,7 +481,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "kieliszek / butelka",
   "price": "18/80",
   "is_available": true,
-  "sort_order": 34
+  "sort_order": 53
  },
  {
   "id": "lindeman-s-chardonnay",
@@ -319,7 +490,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "kieliszek / butelka",
   "price": "18/80",
   "is_available": true,
-  "sort_order": 35
+  "sort_order": 54
  },
  {
   "id": "kozel-lezak-4-6",
@@ -328,7 +499,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "beczkowe 0,3/0,5",
   "price": "14/16",
   "is_available": true,
-  "sort_order": 36
+  "sort_order": 55
  },
  {
   "id": "ksiazece-zote-pszeniczne-4-9",
@@ -337,7 +508,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "beczkowe 0,3/0,5",
   "price": "15/17",
   "is_available": true,
-  "sort_order": 37
+  "sort_order": 56
  },
  {
   "id": "ksiazece-ipa-5-4",
@@ -346,7 +517,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "beczkowe 0,3/0,5",
   "price": "15/17",
   "is_available": true,
-  "sort_order": 38
+  "sort_order": 57
  },
  {
   "id": "piwo-butelkowe",
@@ -355,7 +526,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "Książęce miodowy lager / cherry ale / wiedeński lager / ciemne łagodne",
   "price": "17",
   "is_available": true,
-  "sort_order": 39
+  "sort_order": 58
  },
  {
   "id": "piwo-smakowe",
@@ -364,7 +535,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "Lech Lime Mint / Lech Elderflower Lemon / Lech Cherry Plum",
   "price": "17",
   "is_available": true,
-  "sort_order": 40
+  "sort_order": 59
  },
  {
   "id": "piwo-bezalkoholowe",
@@ -373,7 +544,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "Lech Free Lager / Lech Lime Mint / Lech Elderflower Lemon, Książęce Złote Pszeniczne 0,0% / Książęce IPA 0,0%, Kozel 0,0%",
   "price": "17",
   "is_available": true,
-  "sort_order": 41
+  "sort_order": 60
  },
  {
   "id": "piwo-rzemieslnicze",
@@ -382,7 +553,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "zapytaj obsługę o wybór",
   "price": "22",
   "is_available": true,
-  "sort_order": 42
+  "sort_order": 61
  },
  {
   "id": "promo-shot",
@@ -391,7 +562,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "czarny bez / szarlotka / przepalanka / wiśnia",
   "price": "10",
   "is_available": true,
-  "sort_order": 43
+  "sort_order": 62
  },
  {
   "id": "giona-citroneta",
@@ -400,7 +571,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "regionalny likier premium",
   "price": "16",
   "is_available": true,
-  "sort_order": 44
+  "sort_order": 63
  },
  {
   "id": "giona-cherrino",
@@ -409,7 +580,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "regionalny likier premium",
   "price": "16",
   "is_available": true,
-  "sort_order": 45
+  "sort_order": 64
  },
  {
   "id": "giona-licelli",
@@ -418,7 +589,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "regionalny likier premium",
   "price": "16",
   "is_available": true,
-  "sort_order": 46
+  "sort_order": 65
  },
  {
   "id": "woda-gaz-niegaz",
@@ -427,7 +598,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "10",
   "is_available": true,
-  "sort_order": 47
+  "sort_order": 66
  },
  {
   "id": "pepsi-pepsi-max-7-up-mirinda-tonic-thomas-henry",
@@ -436,7 +607,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "10",
   "is_available": true,
-  "sort_order": 48
+  "sort_order": 67
  },
  {
   "id": "sok-owocowy",
@@ -445,7 +616,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "9",
   "is_available": true,
-  "sort_order": 49
+  "sort_order": 68
  },
  {
   "id": "kombucha-soda",
@@ -454,7 +625,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "15/10",
   "is_available": true,
-  "sort_order": 50
+  "sort_order": 69
  },
  {
   "id": "dzbanek-wody",
@@ -463,7 +634,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "20",
   "is_available": true,
-  "sort_order": 51
+  "sort_order": 70
  },
  {
   "id": "dzbanek-soku-napojow-gaz",
@@ -472,7 +643,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "35",
   "is_available": true,
-  "sort_order": 52
+  "sort_order": 71
  },
  {
   "id": "sernik-baskijski",
@@ -481,7 +652,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 53
+  "sort_order": 72
  },
  {
   "id": "sernik-z-musem-pierniczkowym",
@@ -490,7 +661,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 54
+  "sort_order": 73
  },
  {
   "id": "brownie-z-solonym-karmelem-i-kremem-mascarpone",
@@ -499,7 +670,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 55
+  "sort_order": 74
  },
  {
   "id": "brownie-z-kremem-mascarpone-i-malinami",
@@ -508,7 +679,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 56
+  "sort_order": 75
  },
  {
   "id": "tarta-cytrynowa-z-beza-woska",
@@ -517,7 +688,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 57
+  "sort_order": 76
  },
  {
   "id": "sernik-smietankowy-z-owocami",
@@ -526,7 +697,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 58
+  "sort_order": 77
  },
  {
   "id": "piernik",
@@ -535,7 +706,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 59
+  "sort_order": 78
  },
  {
   "id": "snickers",
@@ -544,7 +715,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 60
+  "sort_order": 79
  },
  {
   "id": "tort-marchewkowy",
@@ -553,7 +724,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "porcja z witryny",
   "price": "20",
   "is_available": true,
-  "sort_order": 61
+  "sort_order": 80
  },
  {
   "id": "kawa-ziarnista-maa-czarna-brazylia-patrocinio",
@@ -562,7 +733,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "100% arabica 83 SCA, orzech laskowy, syrop klonowy, migdały; mała/duża paczka",
   "price": "55/170",
   "is_available": true,
-  "sort_order": 62
+  "sort_order": 81
  },
  {
   "id": "kawa-ziarnista-runty-roaster-honduras-la-valentina",
@@ -571,7 +742,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "65",
   "is_available": true,
-  "sort_order": 63
+  "sort_order": 82
  },
  {
   "id": "kawa-ziarnista-runty-roaster-runty-elf",
@@ -580,7 +751,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "edycja świąteczna",
   "price": "65",
   "is_available": true,
-  "sort_order": 64
+  "sort_order": 83
  },
  {
   "id": "herbata-moomin-teministeriet-mama-quince",
@@ -589,7 +760,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 65
+  "sort_order": 84
  },
  {
   "id": "herbata-moomin-teministeriet-papa-grey",
@@ -598,7 +769,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 66
+  "sort_order": 85
  },
  {
   "id": "herbata-moomin-teministeriet-rooibos-red-berries",
@@ -607,7 +778,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 67
+  "sort_order": 86
  },
  {
   "id": "herbata-moomin-teministeriet-green-tea-raspberry",
@@ -616,7 +787,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 68
+  "sort_order": 87
  },
  {
   "id": "herbata-moomin-teministeriet-rooibos-cranberry",
@@ -625,7 +796,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 69
+  "sort_order": 88
  },
  {
   "id": "herbata-moomin-teministeriet-green-tea-chokeberry",
@@ -634,7 +805,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 70
+  "sort_order": 89
  },
  {
   "id": "herbata-moomin-teministeriet-little-my-lemon",
@@ -643,7 +814,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 71
+  "sort_order": 90
  },
  {
   "id": "herbata-moomin-teministeriet-green-tea-bilberry",
@@ -652,7 +823,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 72
+  "sort_order": 91
  },
  {
   "id": "kombucha-majestea",
@@ -661,7 +832,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "butelka 250 ml, zapytaj o smaki",
   "price": "15",
   "is_available": true,
-  "sort_order": 73
+  "sort_order": 92
  },
  {
   "id": "cydr-bevvy-podlaski-klasyczny",
@@ -670,7 +841,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "zapytaj obsługę o cenę",
   "price": "",
   "is_available": true,
-  "sort_order": 74
+  "sort_order": 93
  },
  {
   "id": "cydr-bevvy-podlaski-miodowy",
@@ -679,7 +850,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "półsłodki, zapytaj obsługę o cenę",
   "price": "",
   "is_available": true,
-  "sort_order": 75
+  "sort_order": 94
  },
  {
   "id": "cider-zero-bevvy-podlaski-wisniowy",
@@ -688,7 +859,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "330 ml, zapytaj obsługę o cenę",
   "price": "",
   "is_available": true,
-  "sort_order": 76
+  "sort_order": 95
  },
  {
   "id": "cider-zero-bevvy-podlaski-klasyczny",
@@ -697,7 +868,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "330 ml, zapytaj obsługę o cenę",
   "price": "",
   "is_available": true,
-  "sort_order": 77
+  "sort_order": 96
  }
 ];
 export function validateMenu(items: unknown): MenuItem[] | null {

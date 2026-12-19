@@ -25,3 +25,14 @@ export function warsawToday(now = new Date()): string {
 export function nyeVisible(now = new Date()): boolean {
   return warsawToday(now) <= VENUE.nye.date;
 }
+
+/** Happy Hours: piątek i sobota 18:00–21:00 (Europe/Warsaw). */
+export function happyHoursState(now = new Date()): "off" | "today" | "live" {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Warsaw", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(now);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  if (!["Fri", "Sat"].includes(get("weekday"))) return "off";
+  const mins = Number(get("hour")) * 60 + Number(get("minute"));
+  return mins >= 18 * 60 && mins < 21 * 60 ? "live" : "today";
+}
