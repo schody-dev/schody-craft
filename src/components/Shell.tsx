@@ -19,6 +19,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, []);
+  if (path === "/parrot") {
+    return (<><a className="skip" href="#tresc">Przejdź do treści</a><main id="tresc">{children}</main></>);
+  }
   return (
     <>
       <a className="skip" href="#tresc">Przejdź do treści</a>

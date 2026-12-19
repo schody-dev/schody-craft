@@ -4,6 +4,7 @@ import MenuBoard from "@/components/MenuBoard";
 import DiscoLights from "@/components/DiscoLights";
 import SceneFX from "@/components/SceneFX";
 import CalendarWidget from "@/components/CalendarWidget";
+import ParrotBird from "@/components/ParrotBird";
 import { readEvents, readMenu } from "@/lib/store";
 import { CONTACT_PHOTO, HERO_PHOTO, SHELF_LOW_PHOTO } from "@/lib/photos";
 import { VENUE } from "@/lib/venue";
@@ -22,6 +23,9 @@ export default async function Home() {
         <div className="hero-shade depth-1" data-depth="1" aria-hidden />
         <div className="fx-glow fx-glow--hero" data-depth="1" aria-hidden />
         <div className="fx-stairs" data-depth="2" aria-hidden><span /><span /><span /><span /><span /></div>
+        <Link className="hero-parrot" href="/parrot" aria-label="Papuga na końcu schodów — przejdź do sali Parrot" title="Parrot">
+          <ParrotBird />
+        </Link>
         <DiscoLights />
         <div className="hero-inner depth-4" data-depth="4">
           <p className="hero-kicker">Klubokawiarnia · Plac Solny 13</p>
