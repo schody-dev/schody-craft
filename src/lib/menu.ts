@@ -495,8 +495,8 @@ export const SEED_MENU: MenuItem[] = [
  {
   "id": "kozel-lezak-4-6",
   "category": "piwo",
-  "name": "Kozel Ležák 4,6%",
-  "description": "beczkowe 0,3/0,5",
+  "name": "Kozel jasny Ležák 4,6%",
+  "description": "z kranu 0,3/0,5",
   "price": "14/16",
   "is_available": true,
   "sort_order": 55
@@ -505,7 +505,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "ksiazece-zote-pszeniczne-4-9",
   "category": "piwo",
   "name": "Książęce Złote Pszeniczne 4,9%",
-  "description": "beczkowe 0,3/0,5",
+  "description": "z kranu 0,3/0,5",
   "price": "15/17",
   "is_available": true,
   "sort_order": 56
@@ -514,7 +514,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "ksiazece-ipa-5-4",
   "category": "piwo",
   "name": "Książęce IPA 5,4%",
-  "description": "beczkowe 0,3/0,5",
+  "description": "z kranu 0,3/0,5",
   "price": "15/17",
   "is_available": true,
   "sort_order": 57
@@ -550,7 +550,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "piwo-rzemieslnicze",
   "category": "piwo",
   "name": "Piwo rzemieślnicze",
-  "description": "zapytaj obsługę o wybór",
+  "description": "alko/bezalko, zapytaj obsługę o wybór",
   "price": "22",
   "is_available": true,
   "sort_order": 61
@@ -847,7 +847,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "cydr-bevvy-podlaski-klasyczny",
   "category": "na_wynos",
   "name": "Cydr Bevvy Podlaski Klasyczny",
-  "description": "",
+  "description": "4,5%",
   "price": "20",
   "is_available": true,
   "sort_order": 94
@@ -856,7 +856,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "cydr-bevvy-podlaski-miodowy",
   "category": "na_wynos",
   "name": "Cydr Bevvy Podlaski Miodowy",
-  "description": "półsłodki",
+  "description": "półsłodki, 4,5%",
   "price": "20",
   "is_available": true,
   "sort_order": 95
@@ -865,7 +865,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "cider-zero-bevvy-podlaski-wisniowy",
   "category": "na_wynos",
   "name": "Cider Zero Bevvy Podlaski Wiśniowy",
-  "description": "330 ml",
+  "description": "330 ml, 0%",
   "price": "20",
   "is_available": true,
   "sort_order": 96
@@ -874,7 +874,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "cider-zero-bevvy-podlaski-klasyczny",
   "category": "na_wynos",
   "name": "Cider Zero Bevvy Podlaski Klasyczny",
-  "description": "330 ml",
+  "description": "330 ml, 0%",
   "price": "20",
   "is_available": true,
   "sort_order": 97
