@@ -1,6 +1,7 @@
 import Link from "next/link";
 import EventPosters from "@/components/EventPosters";
 import MenuBoard from "@/components/MenuBoard";
+import DiscoLights from "@/components/DiscoLights";
 import { readMenu } from "@/lib/store";
 import { CONTACT_PHOTO, HERO_PHOTO, MENU_PHOTO } from "@/lib/photos";
 import { VENUE } from "@/lib/venue";
@@ -17,6 +18,7 @@ export default async function Home() {
           <img src={HERO_PHOTO} alt="Wnętrze klubokawiarni Schody po remoncie" fetchPriority="high" />
         </div>
         <div className="hero-shade" aria-hidden />
+        <DiscoLights />
         <div className="hero-inner">
           <p className="hero-kicker">Klubokawiarnia · Plac Solny 13</p>
           <h1>SCHODY<em>.</em></h1>
@@ -33,6 +35,13 @@ export default async function Home() {
         <div className="hero-bars hero-bars--bottom" aria-hidden />
       </section>
 
+      <div className="ticker" aria-hidden>
+        <div className="ticker-track">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <span key={i}>Kawa w dzień&ensp;·&ensp;Kultura wieczorem&ensp;·&ensp;House do 04:00&ensp;·&ensp;Plac Solny 13&ensp;·&ensp;</span>
+          ))}
+        </div>
+      </div>
       <section className="scene wrap">
         <div className="letterbox" aria-hidden />
         <h2 className="scene-title">Najbliższa <em>scena</em></h2>
