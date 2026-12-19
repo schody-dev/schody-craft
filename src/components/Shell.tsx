@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { useEffect, useState } from "react";
 import { VENUE, happyHoursState, nyeVisible } from "@/lib/venue";
+import SchodyLogo from "@/components/SchodyLogo";
 
 const LINKS = [
   { href: "/", label: "Start" }, { href: "/wydarzenia", label: "Wydarzenia" },
@@ -19,6 +20,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, []);
+  if (path === "/parrot") {
+    return (<><a className="skip" href="#tresc">Przejdź do treści</a><main id="tresc">{children}</main></>);
+  }
   return (
     <>
       <a className="skip" href="#tresc">Przejdź do treści</a>
@@ -35,7 +39,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       )}
       <header className="site">
         <nav className="nav" aria-label="Główna">
-          <Link className="logo" href="/">SCHODY<em>.</em></Link>
+          <Link className="logo" href="/" aria-label="Schody — strona główna"><SchodyLogo /></Link>
           <div className="nav-links">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</Link>
