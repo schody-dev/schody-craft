@@ -1,19 +1,26 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { CATEGORIES, type MenuItem } from "@/lib/menu";
+import {
+  EVENT_MOODS, EVENT_ZONES, WEEKDAY_LABELS, warsawTodayISO, type VenueEvent,
+} from "@/lib/events";
 import type { Reservation } from "@/lib/store";
 
 export default function AdminPanel() {
   const [authed, setAuthed] = useState<boolean | null>(null);
   const [pin, setPin] = useState("");
   const [items, setItems] = useState<MenuItem[]>([]);
+  const [events, setEvents] = useState<VenueEvent[]>([]);
   const [reservations, setReservations] = useState<Reservation[]>([]);
   const [msg, setMsg] = useState("");
   const load = useCallback(async () => {
-    const [m, r] = await Promise.all([fetch("/api/menu"), fetch("/api/admin/reservations")]);
+    const [m, ev, r] = await Promise.all([
+      fetch("/api/menu"), fetch("/api/events"), fetch("/api/admin/reservations"),
+    ]);
     if (r.status === 401) { setAuthed(false); return; }
     setAuthed(true);
     setItems((await m.json()).items || []);
+    setEvents((await ev.json()).items || []);
     setReservations((await r.json()).reservations || []);
   }, []);
   useEffect(() => { load(); }, [load]);
@@ -27,7 +34,19 @@ export default function AdminPanel() {
     const r = await fetch("/api/menu", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items }) });
     setMsg(r.ok ? "Menu zapisane. Goście widzą nową kartę od razu." : (await r.json().catch(() => ({}))).error || "Błąd zapisu.");
   }
+  async function saveEvents() {
+    setMsg("Zapisywanie wydarzeń…");
+    const r = await fetch("/api/events", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ items: events }) });
+    if (r.ok) {
+      setEvents((await r.json()).items || events);
+      setMsg("Wydarzenia zapisane. Kalendarz i plakaty pokazują je od razu.");
+    } else {
+      setMsg((await r.json().catch(() => ({}))).error || "Błąd zapisu wydarzeń.");
+    }
+  }
   const patch = (id: string, p: Partial<MenuItem>) => setItems((xs) => xs.map((x) => x.id === id ? { ...x, ...p } : x));
+  const patchEvent = (id: string, p: Partial<VenueEvent>) =>
+    setEvents((xs) => xs.map((x) => x.id === id ? { ...x, ...p } : x));
   if (authed === null) return <p>Ładowanie panelu…</p>;
   if (!authed) return (
     <form onSubmit={login} className="frame frame--walnut" style={{ padding: "36px 26px", maxWidth: 520 }}>
@@ -73,6 +92,86 @@ export default function AdminPanel() {
             <button className="btn btn--ghost btn--small" type="button"
               onClick={() => setItems((xs) => xs.filter((x) => x.id !== i.id))}>Usuń pozycję</button>
           </div>
+        </div>
+      ))}
+      <h2 className="scene-title" style={{ fontSize: "2.4rem", marginTop: 44 }}>Wydarzenia</h2>
+      <p className="lead" style={{ marginBottom: 20 }}>
+        Wydarzenia tygodniowe powtarzają się co tydzień, jednorazowe mają konkretną datę.
+        Po zapisie pojawiają się w kalendarzu na stronie głównej i na plakatach.
+      </p>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 22 }}>
+        <button className="btn btn--brass" type="button" onClick={saveEvents}>Zapisz wydarzenia</button>
+        <button className="btn btn--ghost" type="button" onClick={() =>
+          setEvents((xs) => [...xs, {
+            id: crypto.randomUUID(), title: "Nowe wydarzenie", detail: "", time: "20:00",
+            date: warsawTodayISO(), weekdays: [], mood: "kultura", zone: "sala_glowna", tone: "velvet",
+          }])}>
+          Dodaj wydarzenie</button>
+      </div>
+      {events.length === 0 && <p>Brak wydarzeń. Dodaj pierwsze przyciskiem powyżej.</p>}
+      {events.map((e) => (
+        <div key={e.id} className="admin-item">
+          <div className="row">
+            <div className="field"><label htmlFor={`et-${e.id}`}>Tytuł</label>
+              <input id={`et-${e.id}`} value={e.title}
+                onChange={(ev) => patchEvent(e.id, { title: ev.target.value })} /></div>
+            <div className="field"><label htmlFor={`ek-${e.id}`}>Rodzaj</label>
+              <select id={`ek-${e.id}`} value={e.date ? "dated" : "weekly"}
+                onChange={(ev) => patchEvent(e.id, ev.target.value === "dated"
+                  ? { date: warsawTodayISO(), weekdays: [] }
+                  : { date: "", weekdays: e.weekdays.length ? e.weekdays : [5] })}>
+                <option value="weekly">Tygodniowe</option>
+                <option value="dated">Jednorazowe (data)</option>
+              </select></div>
+            <div className="field"><label htmlFor={`eh-${e.id}`}>Godzina</label>
+              <input id={`eh-${e.id}`} type="time" value={e.time}
+                onChange={(ev) => patchEvent(e.id, { time: ev.target.value })} /></div>
+          </div>
+          {e.date ? (
+            <div className="field"><label htmlFor={`ed-${e.id}`}>Data wydarzenia</label>
+              <input id={`ed-${e.id}`} type="date" value={e.date}
+                onChange={(ev) => patchEvent(e.id, { date: ev.target.value })} /></div>
+          ) : (
+            <fieldset className="admin-weekdays">
+              <legend>Dni tygodnia</legend>
+              {WEEKDAY_LABELS.map((label, i) => (
+                <label key={label} className="check">
+                  <input type="checkbox" checked={e.weekdays.includes(i + 1)}
+                    onChange={(ev) => patchEvent(e.id, {
+                      weekdays: ev.target.checked
+                        ? [...e.weekdays, i + 1].sort()
+                        : e.weekdays.filter((d) => d !== i + 1),
+                    })} />
+                  {label}
+                </label>
+              ))}
+            </fieldset>
+          )}
+          <div className="field"><label htmlFor={`eo-${e.id}`}>Opis</label>
+            <textarea id={`eo-${e.id}`} value={e.detail}
+              onChange={(ev) => patchEvent(e.id, { detail: ev.target.value })} /></div>
+          <div className="row">
+            <div className="field"><label htmlFor={`em-${e.id}`}>Klimat (rezerwacja)</label>
+              <select id={`em-${e.id}`} value={e.mood}
+                onChange={(ev) => patchEvent(e.id, { mood: ev.target.value })}>
+                {EVENT_MOODS.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+                {!EVENT_MOODS.some((m) => m.id === e.mood) && <option value={e.mood}>{e.mood}</option>}
+              </select></div>
+            <div className="field"><label htmlFor={`ez-${e.id}`}>Strefa (rezerwacja)</label>
+              <select id={`ez-${e.id}`} value={e.zone}
+                onChange={(ev) => patchEvent(e.id, { zone: ev.target.value })}>
+                {EVENT_ZONES.map((z) => <option key={z.id} value={z.id}>{z.label}</option>)}
+              </select></div>
+            <div className="field"><label htmlFor={`ec-${e.id}`}>Kolor plakatu</label>
+              <select id={`ec-${e.id}`} value={e.tone}
+                onChange={(ev) => patchEvent(e.id, { tone: ev.target.value as VenueEvent["tone"] })}>
+                <option value="velvet">Błękitny</option>
+                <option value="bordeaux">Koralowy</option>
+                <option value="walnut">Ciemny</option>
+              </select></div>
+          </div>
+          <button className="btn btn--ghost btn--small" type="button"
+            onClick={() => setEvents((xs) => xs.filter((x) => x.id !== e.id))}>Usuń wydarzenie</button>
         </div>
       ))}
       <h2 className="scene-title" style={{ fontSize: "2.4rem", marginTop: 44 }}>Rezerwacje</h2>
