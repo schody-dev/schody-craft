@@ -11,6 +11,8 @@ Zdjęć gości ani przewodników nie użyto.
 | Wydarzenia `/wydarzenia` | `EVENTS_PHOTO` | Oficjalna strona: https://schodydonikad.pl/wp-content/uploads/2024/11/dancefloorCOL-scaled.jpg | Parkiet sprzed remontu (2024) — do wymiany na zdjęcie po remoncie |
 | Menu `/menu` | `MENU_PHOTO` | Profil lokalu w Google Maps przez Corner (jak wyżej) | Espresso, po remoncie |
 | Rezerwacja `/rezerwacja` | `RESERVATION_PHOTO` | Profil lokalu w Google Maps przez Corner (jak wyżej) | Bar z neonem, po remoncie |
+| Menu `/menu` (bar) | `SHELF_PHOTO` | Zdjęcie własne użytkownika, 2026-12-19 | Górna półka barowa: piwa rzemieślnicze alko/bezalko, cydr 4,5%/0% |
+| Strona główna (karta) | `SHELF_LOW_PHOTO` | Zdjęcie własne użytkownika, 2026-12-19 | Dolna półka baru z butelkami do koktajli |
 | Kontakt `/kontakt` | `CONTACT_PHOTO` | Profil lokalu w Google Maps przez Corner (jak wyżej) | Wejście Plac Solny 13 |
 
 Pominięto zdjęcie gościa z galerii Corner (Amadeusz Drabiniok).
