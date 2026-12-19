@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { useEffect, useState } from "react";
-import { VENUE, happyHoursState, nyeVisible } from "@/lib/venue";
+import { VENUE, christmasVisible, happyHoursState, nyeVisible } from "@/lib/venue";
 import SchodyLogo from "@/components/SchodyLogo";
 
 const LINKS = [
@@ -26,6 +26,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <a className="skip" href="#tresc">Przejdź do treści</a>
+      {christmasVisible() && (
+        <div className="nye">{VENUE.christmas.label}. {VENUE.christmas.detail}</div>
+      )}
       {nyeVisible() && (
         <div className="nye">{VENUE.nye.label}. {VENUE.nye.detail}{" "}
           <a href={VENUE.phoneHref}>Rezerwacje: {VENUE.phoneDisplay}</a></div>

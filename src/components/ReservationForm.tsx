@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { VENUE } from "@/lib/venue";
+import { VENUE, isClosedDate } from "@/lib/venue";
 
 const ZONES = [
   { id: "sala_glowna", label: "Sala główna" }, { id: "antresola_schody", label: "Antresola / schody" },
@@ -23,9 +23,10 @@ export default function ReservationForm() {
   }, []);
   const set = (k: string, v: string | number) => setForm((f) => ({ ...f, [k]: v }));
   const isNye = form.date === VENUE.nye.date;
+  const isClosed = isClosedDate(form.date);
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (isNye) return;
+    if (isNye || isClosed) return;
     setState("sending"); setMessage("");
     try {
       const r = await fetch("/api/reservations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
@@ -41,6 +42,8 @@ export default function ReservationForm() {
     <form onSubmit={submit} noValidate>
       <div className="field"><label htmlFor="r-date">Data</label>
         <input id="r-date" type="date" required value={form.date} onChange={(e) => set("date", e.target.value)} /></div>
+      {isClosed && <div className="frame frame--bordeaux alert" role="alert">
+        24–26.12 lokal jest zamknięty na święta. Zapraszamy od 27.12 — <a href={VENUE.phoneHref}>zadzwoń: {VENUE.phoneDisplay}</a>.</div>}
       {isNye && <div className="frame frame--bordeaux alert" role="alert">
         31.12 to biletowany wieczór sylwestrowy z Odra Vice (bilety od 60 zł, toast o północy).
         Zwykłe rezerwacje nie obowiązują — <a href={VENUE.phoneHref}>zadzwoń: {VENUE.phoneDisplay}</a>.</div>}
@@ -76,7 +79,7 @@ export default function ReservationForm() {
           <a className="btn btn--brass" href={`${VENUE.smsHref}?&body=${smsBody}`}>Wyślij SMS</a>
           <a className="btn btn--ghost" href={VENUE.phoneHref}>Zadzwoń</a></p>}
       </div>}
-      <button className="btn btn--brass" type="submit" disabled={state === "sending" || isNye} style={{ width: "100%" }}>
+      <button className="btn btn--brass" type="submit" disabled={state === "sending" || isNye || isClosed} style={{ width: "100%" }}>
         {state === "sending" ? "Wysyłanie…" : "Potwierdź rezerwację"}</button>
       <p style={{ color: "var(--cream-dim)" }}>Bez przedpłaty. Potwierdzamy telefonicznie; przy większej ekipie zadzwoń: {VENUE.phoneDisplay}.</p>
     </form>
