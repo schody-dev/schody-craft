@@ -7,12 +7,12 @@ Zdjęć gości ani przewodników nie użyto.
 
 | Scena | Stała | Źródło | Uwaga |
 |---|---|---|---|
-| Hero `/` | `HERO_PHOTO` | Profil lokalu w Google Maps przez Corner: https://www.corner.inc/place/pxJo7UnB3eyW (photo by Klubokawiarnia Schody) | Wnętrze po remoncie (aktualizacja X 2026) |
+| Hero `/` | `HERO_PHOTO` | Zdjęcie własne właściciela, 2026-12-19 (plik 1000011757) | Podświetlany backbar, krzywe lustro w złotej ramie, tapeta damask |
 | Wydarzenia `/wydarzenia` | `EVENTS_PHOTO` | Oficjalna strona: https://schodydonikad.pl/wp-content/uploads/2024/11/dancefloorCOL-scaled.jpg | Parkiet sprzed remontu (2024) — do wymiany na zdjęcie po remoncie |
 | Menu `/menu` | `MENU_PHOTO` | Profil lokalu w Google Maps przez Corner (jak wyżej) | Espresso, po remoncie |
-| Rezerwacja `/rezerwacja` | `RESERVATION_PHOTO` | Profil lokalu w Google Maps przez Corner (jak wyżej) | Bar z neonem, po remoncie |
-| Menu `/menu` (bar) | `SHELF_PHOTO` | Zdjęcie własne użytkownika, 2026-12-19 | Górna półka barowa: piwa rzemieślnicze alko/bezalko, cydr 4,5%/0% |
-| Strona główna (karta) | `SHELF_LOW_PHOTO` | Zdjęcie własne użytkownika, 2026-12-19 | Dolna półka baru z butelkami do koktajli |
+| Rezerwacja `/rezerwacja` | `RESERVATION_PHOTO` | Zdjęcie własne właściciela, 2026-12-19 (plik 1000011764) | Półki z whisky |
+| Menu `/menu` (bar) | `SHELF_PHOTO` | Zdjęcie własne właściciela, 2026-12-19 (plik 1000011761) | Podświetlana półka ginów |
+| Strona główna (karta) | `SHELF_LOW_PHOTO` | Zdjęcie własne właściciela, 2026-12-19 (plik 1000011759) | Tiki kubki i butelki koktajlowe |
 | Kontakt `/kontakt` | `CONTACT_PHOTO` | Profil lokalu w Google Maps przez Corner (jak wyżej) | Wejście Plac Solny 13 |
 
 Pominięto zdjęcie gościa z galerii Corner (Amadeusz Drabiniok).

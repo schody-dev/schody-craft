@@ -21,7 +21,7 @@ export default function Page() {
         </div>
         <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={RESERVATION_PHOTO} alt="Bar z neonem w Schodach" loading="lazy" />
+          <img src={RESERVATION_PHOTO} alt="Półki z whisky w barze Schodów" loading="lazy" />
         </div>
       </div>
     </section>

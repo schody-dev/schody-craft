@@ -18,7 +18,7 @@ export default async function Home() {
         <div className="hero-bars hero-bars--top depth-5" data-depth="5" aria-hidden />
         <div className="hero-photo parallax depth-0" data-depth="0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={HERO_PHOTO} alt="Wnętrze klubokawiarni Schody po remoncie" fetchPriority="high" />
+          <img src={HERO_PHOTO} alt="Podświetlany backbar Schodów z krzywym lustrem w złotej ramie" fetchPriority="high" />
         </div>
         <div className="hero-shade depth-1" data-depth="1" aria-hidden />
         <div className="fx-glow fx-glow--hero" data-depth="1" aria-hidden />
@@ -80,7 +80,7 @@ export default async function Home() {
         <div className="split">
           <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={SHELF_LOW_PHOTO} alt="Dolna półka baru Schodów z butelkami do koktajli" loading="lazy" />
+            <img src={SHELF_LOW_PHOTO} alt="Półka z tiki kubkami i butelkami koktajlowymi w barze Schodów" loading="lazy" />
           </div>
           <div>
             <h2 className="scene-title">Z karty <em>lokalu</em></h2>
