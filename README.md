@@ -1,0 +1,2 @@
+# schody-craft
+prawidłowa wersja
