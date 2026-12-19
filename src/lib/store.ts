@@ -1,5 +1,5 @@
 import { get, list, put } from "@vercel/blob";
-import { SEED_MENU, validateMenu, type MenuItem } from "./menu";
+import { MENU_SEED_VERSION, SEED_MENU, validateMenu, type MenuItem } from "./menu";
 import { SEED_EVENTS, validateEvents, type VenueEvent } from "./events";
 
 export type Reservation = {
@@ -17,12 +17,16 @@ async function readJson<T>(pathname: string): Promise<T | null> {
   } catch { return null; }
 }
 export async function readMenu(): Promise<MenuItem[]> {
-  const stored = await readJson<unknown>("menu/menu.json");
-  return validateMenu(stored) ?? SEED_MENU;
+  const stored = await readJson<{ version?: number; items?: unknown } | unknown[]>("menu/menu.json");
+  // Starszy zapis (tablica bez wersji / niższa wersja seeda) ustępuje nowej karcie z kodu.
+  if (stored && !Array.isArray(stored) && Number(stored.version) >= MENU_SEED_VERSION) {
+    return validateMenu(stored.items) ?? SEED_MENU;
+  }
+  return SEED_MENU;
 }
 export async function writeMenu(items: MenuItem[]): Promise<boolean> {
   if (!hasBlob()) return false;
-  await put("menu/menu.json", JSON.stringify(items), {
+  await put("menu/menu.json", JSON.stringify({ version: MENU_SEED_VERSION, items }), {
     access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json",
   });
   return true;

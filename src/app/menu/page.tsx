@@ -15,8 +15,8 @@ export default async function Page() {
       <div className="split">
         <div>
           <h1 className="scene-title">Karta <em>lokalu</em></h1>
-          <p className="lead">Wybrane pozycje z karty. Pełna oferta, w tym mocktaile 0%
-            i autorskie koktajle, czeka przy barze.</p>
+          <p className="lead">Pełna karta lokalu — autorskie koktajle, klasyki i wersje 0%,
+            mocktaile, piwo, wino, ciasta z witryny i rzeczy na wynos. Ceny w złotych.</p>
           <MenuBoard initial={menu} />
           <p style={{ marginTop: 26 }}><Link className="btn btn--brass" href="/rezerwacja">Zarezerwuj stolik i spróbuj na miejscu</Link></p>
         </div>

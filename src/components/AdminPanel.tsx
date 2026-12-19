@@ -63,7 +63,7 @@ export default function AdminPanel() {
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 26 }}>
         <button className="btn btn--brass" type="button" onClick={save}>Zapisz menu</button>
         <button className="btn btn--ghost" type="button" onClick={() =>
-          setItems((xs) => [...xs, { id: crypto.randomUUID(), category: "kawa_ciasta", name: "Nowa pozycja", description: "", price_pln: 0, is_available: true, sort_order: xs.length + 1 }])}>
+          setItems((xs) => [...xs, { id: crypto.randomUUID(), category: "autorskie", name: "Nowa pozycja", description: "", price: "", is_available: true, sort_order: xs.length + 1 }])}>
           Dodaj pozycję</button>
         <button className="btn btn--ghost" type="button" onClick={async () => {
           await fetch("/api/admin/logout", { method: "POST" }); setAuthed(false);
@@ -76,9 +76,9 @@ export default function AdminPanel() {
           <div className="row">
             <div className="field"><label htmlFor={`n-${i.id}`}>Nazwa</label>
               <input id={`n-${i.id}`} value={i.name} onChange={(e) => patch(i.id, { name: e.target.value })} /></div>
-            <div className="field"><label htmlFor={`p-${i.id}`}>Cena (zł)</label>
-              <input id={`p-${i.id}`} type="number" inputMode="decimal" min={0} step="0.5" value={i.price_pln}
-                onChange={(e) => patch(i.id, { price_pln: Number(e.target.value) })} /></div>
+            <div className="field"><label htmlFor={`p-${i.id}`}>Cena (np. 30 albo 20/80)</label>
+              <input id={`p-${i.id}`} value={i.price} placeholder="np. 30 albo 20/80"
+                onChange={(e) => patch(i.id, { price: e.target.value })} /></div>
             <div className="field"><label htmlFor={`c-${i.id}`}>Kategoria</label>
               <select id={`c-${i.id}`} value={i.category} onChange={(e) => patch(i.id, { category: e.target.value as MenuItem["category"] })}>
                 {CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
