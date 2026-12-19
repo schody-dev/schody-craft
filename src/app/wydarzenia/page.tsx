@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import EventPosters from "@/components/EventPosters";
 import { EVENTS_PHOTO } from "@/lib/photos";
+import { readEvents } from "@/lib/store";
 import SceneFX from "@/components/SceneFX";
 export const metadata: Metadata = { title: "Wydarzenia" };
-export default function Page() {
+export const dynamic = "force-dynamic";
+export default async function Page() {
+  const events = await readEvents();
   return (
     <section className="scene wrap">
       <SceneFX word="RYTM" tone="blue" />
@@ -15,7 +18,7 @@ export default function Page() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={EVENTS_PHOTO} alt="Parkiet w Schodach podczas wieczoru" loading="lazy" />
       </div>
-      <EventPosters />
+      <EventPosters initial={events} />
     </section>
   );
 }

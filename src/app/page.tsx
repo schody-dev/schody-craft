@@ -3,13 +3,14 @@ import EventPosters from "@/components/EventPosters";
 import MenuBoard from "@/components/MenuBoard";
 import DiscoLights from "@/components/DiscoLights";
 import SceneFX from "@/components/SceneFX";
-import { readMenu } from "@/lib/store";
+import CalendarWidget from "@/components/CalendarWidget";
+import { readEvents, readMenu } from "@/lib/store";
 import { CONTACT_PHOTO, HERO_PHOTO, MENU_PHOTO } from "@/lib/photos";
 import { VENUE } from "@/lib/venue";
 
 export const dynamic = "force-dynamic";
 export default async function Home() {
-  const menu = await readMenu();
+  const [menu, events] = await Promise.all([readMenu(), readEvents()]);
   return (
     <>
       <section className="hero">
@@ -51,8 +52,23 @@ export default async function Home() {
         <h2 className="scene-title">Najbliższa <em>scena</em></h2>
         <p className="lead">Tydzień w Schodach ma swój scenariusz: improwizacja, quiz,
           muzyka na żywo i weekendowy parkiet. Oto to, co gra najbliżej.</p>
-        <div style={{ marginTop: 30, maxWidth: 520 }}><EventPosters compact /></div>
+        <div style={{ marginTop: 30, maxWidth: 520 }}><EventPosters compact initial={events} /></div>
         <p style={{ marginTop: 26 }}><Link className="btn btn--ghost" href="/wydarzenia">Wszystkie wydarzenia</Link></p>
+      </section>
+
+      <section className="scene wrap">
+        <SceneFX word="DATA" tone="coral" />
+        <div className="letterbox" aria-hidden />
+        <div className="split">
+          <div>
+            <h2 className="scene-title">Kalendarz <em>wieczorów</em></h2>
+            <p className="lead">Wtorki, czwartki, piątki i soboty grają najmocniej —
+              dlatego są pogrubione. Dni z kropką mają wydarzenie: dotknij dnia,
+              a zobaczysz, co gra, i zarezerwujesz stolik na tę datę.</p>
+            <p style={{ marginTop: 26 }}><Link className="btn btn--ghost" href="/wydarzenia">Plakaty wydarzeń</Link></p>
+          </div>
+          <CalendarWidget events={events} />
+        </div>
       </section>
 
       <section className="scene wrap">

@@ -1,5 +1,6 @@
 import { get, list, put } from "@vercel/blob";
 import { SEED_MENU, validateMenu, type MenuItem } from "./menu";
+import { SEED_EVENTS, validateEvents, type VenueEvent } from "./events";
 
 export type Reservation = {
   id: string; created_at: string; name: string; phone: string; email: string;
@@ -22,6 +23,17 @@ export async function readMenu(): Promise<MenuItem[]> {
 export async function writeMenu(items: MenuItem[]): Promise<boolean> {
   if (!hasBlob()) return false;
   await put("menu/menu.json", JSON.stringify(items), {
+    access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json",
+  });
+  return true;
+}
+export async function readEvents(): Promise<VenueEvent[]> {
+  const stored = await readJson<unknown>("events/events.json");
+  return validateEvents(stored) ?? SEED_EVENTS;
+}
+export async function writeEvents(items: VenueEvent[]): Promise<boolean> {
+  if (!hasBlob()) return false;
+  await put("events/events.json", JSON.stringify(items), {
     access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json",
   });
   return true;
