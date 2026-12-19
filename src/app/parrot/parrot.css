@@ -81,3 +81,16 @@
   .parrot-hero-bird{animation:none}
   .parrot-btn{transition:none}
 }
+
+/* gablota: ciemne drewno i bursztyn, jak na zdjęciach kolekcji */
+.parrot-rum{background:linear-gradient(180deg,#241407,#180d04 70%,#241407);color:#f3e3cf;margin-top:20px}
+.parrot-rum-inner{max-width:1120px;margin:0 auto;padding:56px 20px 64px}
+.parrot-rum h2{font-size:clamp(2rem,5.4vw,3.2rem);color:#f6ecd9;margin:0 0 18px}
+.parrot-rum h2::after{content:"";display:block;width:84px;height:4px;margin-top:14px;border-radius:2px;
+  background:linear-gradient(90deg,var(--ara),#f2b33d,var(--ara-blue))}
+.parrot-rum-lead{font-size:1.12rem;line-height:1.75;color:#e5d3b3;max-width:52em;margin:0 0 30px}
+.parrot-gallery{display:grid;gap:16px}
+@media(min-width:820px){.parrot-gallery{grid-template-columns:1fr 1fr}}
+.parrot-gallery figure{margin:0;border:1px solid rgba(242,179,61,.35);border-radius:14px;overflow:hidden;
+  box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.parrot-gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}

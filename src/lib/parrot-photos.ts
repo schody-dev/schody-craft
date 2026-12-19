@@ -1,0 +1,20 @@
+/** Gablota rumów Parrota — zdjęcia właściciela (design/ASSETS.md), WebP data URI. */
+import { PART as RUM_1_0 } from "./photos-parts/rum_1-0";
+import { PART as RUM_1_1 } from "./photos-parts/rum_1-1";
+import { PART as RUM_1_2 } from "./photos-parts/rum_1-2";
+import { PART as RUM_1_3 } from "./photos-parts/rum_1-3";
+export const RUM_1_PHOTO = "data:image/webp;base64," + RUM_1_0 + RUM_1_1 + RUM_1_2 + RUM_1_3;
+import { PART as RUM_2_0 } from "./photos-parts/rum_2-0";
+import { PART as RUM_2_1 } from "./photos-parts/rum_2-1";
+import { PART as RUM_2_2 } from "./photos-parts/rum_2-2";
+export const RUM_2_PHOTO = "data:image/webp;base64," + RUM_2_0 + RUM_2_1 + RUM_2_2;
+import { PART as RUM_3_0 } from "./photos-parts/rum_3-0";
+import { PART as RUM_3_1 } from "./photos-parts/rum_3-1";
+import { PART as RUM_3_2 } from "./photos-parts/rum_3-2";
+import { PART as RUM_3_3 } from "./photos-parts/rum_3-3";
+export const RUM_3_PHOTO = "data:image/webp;base64," + RUM_3_0 + RUM_3_1 + RUM_3_2 + RUM_3_3;
+import { PART as RUM_4_0 } from "./photos-parts/rum_4-0";
+import { PART as RUM_4_1 } from "./photos-parts/rum_4-1";
+import { PART as RUM_4_2 } from "./photos-parts/rum_4-2";
+import { PART as RUM_4_3 } from "./photos-parts/rum_4-3";
+export const RUM_4_PHOTO = "data:image/webp;base64," + RUM_4_0 + RUM_4_1 + RUM_4_2 + RUM_4_3;

@@ -19,3 +19,5 @@ Pominięto zdjęcie gościa z galerii Corner (Amadeusz Drabiniok).
 Wcześniejsza generowana ilustracja (`src/lib/hero-image.ts`) zostaje w repo
 jako zapas, nie jest używana. Stockowe zdjęcia klimatyczne z pierwszej wersji
 zostały usunięte na rzecz zdjęć lokalu.
+
+- Gablota rumów Parrota (4 kadry na /parrot): zdjęcia właściciela, 2026-12-19, pliki 1000004728/4731/4729/4724; WebP data URI w src/lib/parrot-photos.ts.

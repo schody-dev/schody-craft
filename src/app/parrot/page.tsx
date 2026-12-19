@@ -1,8 +1,10 @@
+/* eslint-disable @next/next/no-img-element -- zdjęcia data URI właściciela */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Fraunces } from "next/font/google";
 import ParrotBird from "@/components/ParrotBird";
 import { VENUE } from "@/lib/venue";
+import { RUM_1_PHOTO, RUM_2_PHOTO, RUM_3_PHOTO, RUM_4_PHOTO } from "@/lib/parrot-photos";
 import "./parrot.css";
 
 const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-parrot", display: "swap" });
@@ -76,6 +78,27 @@ export default function ParrotPage() {
             się rozmawia, i bar, który zna się na koktajlach. Jeśli główna sala
             gra do rana, Parrot opowiada historie.
           </p>
+        </div>
+      </section>
+
+
+      <section className="parrot-rum">
+        <div className="parrot-rum-inner">
+          <h2>Gablota rumów</h2>
+          <p className="parrot-rum-lead">
+            Po pijalni rumu została nie tylko nazwa. W Parrocie stoi gablota
+            z kolekcją butelek z Karaibów i Ameryki Łacińskiej: Zacapa i Botran
+            z Gwatemali, Diplomatico z Wenezueli, Dictador z Kolumbii,
+            Havana Club i Matusalem z Kuby, Flor de Caña z Nikaragui,
+            Saint James z Martyniki czy Barbancourt z Haiti. Przyjdźcie
+            obejrzeć ją z bliska, najlepiej z kieliszkiem w ręku.
+          </p>
+          <div className="parrot-gallery">
+            <figure><img src={RUM_1_PHOTO} alt="Półka gabloty rumów w Parrocie, m.in. Botran i Malteco" loading="lazy" /></figure>
+            <figure><img src={RUM_2_PHOTO} alt="Diplomatico Ambassador w drewnianej skrzynce i kolejne rumy w gablocie Parrota" loading="lazy" /></figure>
+            <figure><img src={RUM_3_PHOTO} alt="Rumy Relicario, Presidente i Puntacana w ciemnej gablocie Parrota" loading="lazy" /></figure>
+            <figure><img src={RUM_4_PHOTO} alt="Półka z rumami Borgoe, Cruzan i Compagnie des Indes w Parrocie" loading="lazy" /></figure>
+          </div>
         </div>
       </section>
 

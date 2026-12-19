@@ -386,3 +386,8 @@ html,body{overflow-x:clip}
 @keyframes parrot-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 @media(max-width:640px){.hero-parrot{right:10px;bottom:auto;top:96px;width:64px}}
 @media (prefers-reduced-motion:reduce){.hero-parrot{animation:none}}
+
+/* znak Schodów zrekonstruowany ze zdjęć lokalu: litery schodzące po stopniach */
+.logo{display:inline-flex;align-items:center;color:var(--cream)}
+.logo svg{height:60px;width:auto;display:block}
+.logo:hover{color:#a8e6f5}
