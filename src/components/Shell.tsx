@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
-import { VENUE, nyeVisible } from "@/lib/venue";
+import { useEffect, useState } from "react";
+import { VENUE, happyHoursState, nyeVisible } from "@/lib/venue";
 
 const LINKS = [
   { href: "/", label: "Start" }, { href: "/wydarzenia", label: "Wydarzenia" },
@@ -11,12 +12,26 @@ const LINKS = [
 ];
 export default function Shell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
+  const [happy, setHappy] = useState<"off" | "today" | "live">("off");
+  useEffect(() => {
+    const tick = () => setHappy(happyHoursState());
+    tick();
+    const id = setInterval(tick, 60_000);
+    return () => clearInterval(id);
+  }, []);
   return (
     <>
       <a className="skip" href="#tresc">Przejdź do treści</a>
       {nyeVisible() && (
         <div className="nye">{VENUE.nye.label}. {VENUE.nye.detail}{" "}
           <a href={VENUE.phoneHref}>Rezerwacje: {VENUE.phoneDisplay}</a></div>
+      )}
+      {happy !== "off" && (
+        <div className={`happy-bar${happy === "live" ? " happy-bar--live" : ""}`} role="status">
+          {happy === "live"
+            ? <><strong>Happy Hours −50% trwa teraz</strong> · dziś do 21:00 · <Link href="/menu">zobacz kartę</Link></>
+            : <><strong>Happy Hours −50%</strong> · dziś 18:00–21:00 · <Link href="/menu">zobacz kartę</Link></>}
+        </div>
       )}
       <header className="site">
         <nav className="nav" aria-label="Główna">
