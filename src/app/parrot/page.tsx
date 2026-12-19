@@ -92,13 +92,12 @@ export default function ParrotPage() {
       </section>
 
       <section className="parrot-weekend">
-        <p className="parrot-ghost parrot-ghost--weekend" aria-hidden>40–50</p>
         <div className="parrot-wrap parrot-weekend-grid">
           <div>
             <h2>Weekend należy do Parrota</h2>
             <p>
               To tutaj w piątki i soboty siadają największe grupy Schodów —
-              rezerwacje nawet na <strong>40–50 osób</strong>. Klimat jest bardziej
+              rezerwacje nawet na <span className="parrot-big">40–50 osób</span> Klimat jest bardziej
               kameralny niż na parkiecie, ale nie odcięty od imprezy:
               muzykę i energię głównej sali czuć tuż obok, a własny bar
               sprawia, że nie trzeba po nic wychodzić.
@@ -176,12 +175,6 @@ export default function ParrotPage() {
               </article>
             ))}
           </div>
-          <ul className="parrot-list">
-            <li><strong>Bar pt–sob</strong> — w weekend Parrot ma własny, otwarty bar; w tygodniu sala działa w rytmie wydarzeń.</li>
-            <li><strong>Do 40–50 osób</strong> — weekendowe rezerwacje grupowe to specjalność tej sali.</li>
-            <li><strong>Kameralnie, nie w izolacji</strong> — własna przestrzeń, a puls imprezy głównej sali tuż za ścianą.</li>
-            <li><strong>Centrum miasta</strong> — Plac Solny 13, kilka kroków od wrocławskiego Rynku.</li>
-          </ul>
           <p className="parrot-note">
             Termin, układ sali i szczegóły wieczoru ustalamy indywidualnie —
             zadzwoń, a dopasujemy Parrota do Waszej okazji.

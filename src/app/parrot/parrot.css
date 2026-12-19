@@ -5,7 +5,7 @@
 .parrot{
   --paper:#f3e7cf; --paper-2:#ead9b8; --ink:#2c2118; --ink-soft:#54402c;
   --green:#122e21; --green-2:#1c4a34; --wood:#1d1006; --wood-2:#2a180a;
-  --brass:#c49a4a; --rum:#c96a24; --ara:#d94335; --ara-blue:#2a7fc4; --gold:#f2b33d;
+  --brass:#c49a4a; --rum:#8f4210; --ara:#c7372a; --ara-blue:#2a7fc4; --gold:#f2b33d;
   background:linear-gradient(180deg,var(--paper),var(--paper-2));
   color:var(--ink);
   font-family:Georgia,"Times New Roman",serif;
@@ -37,7 +37,7 @@
   font-size:clamp(7rem,24vw,19rem);line-height:.8;letter-spacing:-.02em;
   color:transparent;-webkit-text-stroke:1.5px rgba(242,179,61,.34);pointer-events:none}
 .parrot-hero-inner{position:relative;max-width:1120px;margin:0 auto}
-.parrot-eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:var(--gold);margin:0 0 10px}
+.parrot-eyebrow{font-style:italic;font-size:1.05rem;color:var(--gold);margin:0 0 6px}
 .parrot-hero h1{font-size:clamp(4.6rem,15vw,10rem);line-height:.92;margin:0;font-style:italic;color:#f8efdb;
   text-shadow:0 18px 44px rgba(0,0,0,.45)}
 .parrot-lead{font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.65;color:#ecdcbc;
@@ -48,9 +48,8 @@
 .parrot-facts strong{color:var(--gold);font-family:var(--font-parrot),Georgia,serif}
 .parrot-hero-bird{position:absolute;right:max(20px,calc(50% - 560px));bottom:26px;
   width:min(210px,34vw);filter:drop-shadow(0 24px 34px rgba(0,0,0,.5));
-  animation:parrot-sway 7s ease-in-out infinite}
+}
 .parrot-hero-bird svg{width:100%;height:auto;display:block}
-@keyframes parrot-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-8px)}}
 /* puls imprezy za ścianą: cienka linia rytmu u dołu hero */
 .parrot-pulse{position:absolute;left:0;right:0;bottom:0;height:5px;overflow:hidden;
   background:linear-gradient(90deg,var(--ara),var(--gold),var(--ara-blue),var(--ara))}
@@ -64,22 +63,20 @@
 .parrot-btn{display:inline-block;padding:15px 26px;border-radius:999px;text-decoration:none;
   background:var(--ara);color:#fff8ee;font-size:1.05rem;min-height:52px;
   box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .25s ease,background .25s ease}
-.parrot-btn:hover{transform:translateY(-2px);background:#e04c3d}
+.parrot-btn:hover{background:#b02a1e}
 .parrot-btn--ghost{background:transparent;border:1.5px solid var(--brass);box-shadow:none;color:var(--green)}
 .parrot-hero .parrot-btn--ghost,.parrot-weekend .parrot-btn--ghost{color:var(--paper)}
 .parrot-btn--ghost:hover{background:rgba(196,154,74,.18)}
 
 .parrot h2{font-size:clamp(2.1rem,5.6vw,3.4rem);margin:0 0 20px;color:var(--green)}
-.parrot h2::after{content:"";display:block;width:88px;height:5px;margin-top:16px;border-radius:3px;
-  background:linear-gradient(90deg,var(--ara),var(--gold),var(--ara-blue))}
 
 /* TYDZIEŃ — księga wieczorów, nie karty */
 .parrot-week{padding:64px 0 56px}
 .parrot-week-lead{font-size:1.18rem;line-height:1.7;color:var(--ink-soft);max-width:44em;margin:0 0 34px}
 .parrot-ledger{list-style:none;margin:0;padding:0;border-top:2px solid var(--green)}
 .parrot-row{display:grid;gap:4px 28px;padding:24px 6px;border-bottom:1px solid rgba(168,123,47,.55);
-  transition:background .25s ease,transform .25s ease}
-.parrot-row:hover{background:rgba(255,250,238,.6);transform:translateX(6px)}
+  transition:background .25s ease}
+.parrot-row:hover{background:rgba(255,250,238,.6)}
 @media(min-width:820px){.parrot-row{grid-template-columns:190px 300px 1fr;align-items:baseline}}
 .parrot-day{font-style:italic;color:var(--rum);font-size:1.08rem;letter-spacing:.04em}
 .parrot-what{font-family:var(--font-parrot),Georgia,serif;font-size:clamp(1.5rem,3.4vw,2.1rem);
@@ -92,12 +89,11 @@
   background:linear-gradient(150deg,var(--wood-2),var(--wood) 60%,var(--green) 135%);
   padding:72px 0 76px}
 .parrot-weekend h2{color:#f8efdb}
-.parrot-ghost--weekend{top:-.12em;bottom:auto;right:-.02em;font-size:clamp(8rem,26vw,20rem);
-  -webkit-text-stroke:1.5px rgba(217,67,53,.4)}
 .parrot-weekend-grid{position:relative;display:grid;gap:40px}
 @media(min-width:900px){.parrot-weekend-grid{grid-template-columns:1.15fr .85fr;align-items:center}}
 .parrot-weekend p{font-size:1.16rem;line-height:1.75;color:#ecdcbc;max-width:38em}
 .parrot-weekend strong{color:var(--gold)}
+.parrot-weekend .parrot-big{font-family:var(--font-parrot),Georgia,serif;font-size:clamp(2.6rem,7vw,4.2rem);line-height:1;color:var(--gold);display:block;margin:6px 0}
 .parrot-weekend .parrot-cta{margin-top:30px}
 .parrot-weekend-photo{margin:0;transform:rotate(1.6deg)}
 .parrot-weekend-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
@@ -125,8 +121,7 @@
 .parrot-gallery figure{margin:0;border:1px solid rgba(242,179,61,.35);border-radius:14px;overflow:hidden;
   box-shadow:0 22px 44px rgba(0,0,0,.5)}
 .parrot-gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3;
-  transition:transform .6s ease}
-.parrot-gallery figure:hover img{transform:scale(1.04)}
+}
 @media(min-width:820px){.parrot-gallery-main img{aspect-ratio:auto;min-height:100%}}
 
 /* OKAZJE — redakcyjna lista z przesunięciem, nie siatka kart */
@@ -136,17 +131,12 @@
 .parrot-occasion h3{margin:0 0 10px;font-size:clamp(1.5rem,3.6vw,2rem);color:var(--green);font-style:italic}
 .parrot-occasion p{margin:0;line-height:1.72;color:var(--ink-soft);font-size:1.08rem}
 @media(min-width:820px){.parrot-occasion--offset{margin-left:18%}}
-.parrot-list{list-style:none;margin:0;padding:0;max-width:54em}
-.parrot-list li{padding:17px 4px;border-bottom:1px dashed rgba(168,123,47,.55);
-  font-size:1.1rem;line-height:1.65;color:var(--ink-soft)}
-.parrot-list strong{color:var(--ink)}
 .parrot-note{font-style:italic;color:var(--rum);font-size:1.12rem;margin-top:24px}
 
 .parrot-final{max-width:1120px;margin:24px auto 0;padding:64px 20px 84px;text-align:center;
   border-top:1px solid rgba(168,123,47,.45)}
 .parrot-final-bird{width:110px;height:auto;margin:0 auto 8px;display:block}
 .parrot-final h2{font-size:clamp(2.4rem,7vw,4.2rem);margin:0 0 14px;font-style:italic}
-.parrot-final h2::after{margin-inline:auto}
 .parrot-final p{color:var(--ink-soft);font-size:1.15rem;line-height:1.65;max-width:36em;margin:0 auto 28px}
 .parrot-final .parrot-cta{justify-content:center}
 .parrot-final .parrot-btn--ghost{color:var(--green)}
@@ -164,14 +154,10 @@
   @keyframes parrot-birth{
     from{clip-path:inset(14% 6% 14% 6% round 14px);opacity:.35}
     to{clip-path:inset(0 0 0 0 round 14px);opacity:1}}
-  .parrot-row{animation:parrot-row-in linear both;animation-timeline:view();
-    animation-range:entry 0% entry 70%}
-  @keyframes parrot-row-in{from{opacity:.25;transform:translateX(-18px)}to{opacity:1;transform:none}}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .parrot-hero-bird,.parrot-pulse span{animation:none}
-  .parrot-ghost,.parrot-gallery figure,.parrot-weekend-photo,.parrot-row{animation:none}
-  .parrot-btn,.parrot-row,.parrot-gallery img{transition:none}
-  .parrot-row:hover{transform:none}
+  .parrot-pulse span{animation:none}
+  .parrot-ghost,.parrot-gallery figure,.parrot-weekend-photo{animation:none}
+  .parrot-btn,.parrot-row{transition:none}
 }
