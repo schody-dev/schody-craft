@@ -10,30 +10,28 @@ import "./parrot.css";
 const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-parrot", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Parrot — sala spotkań i imprez okolicznościowych",
+  title: "Parrot — kameralna sala, bar w piątki i soboty",
   description:
-    "Parrot, dawna pijalnia rumu w Schodach przy Placu Solnym 13 we Wrocławiu. Kameralna sala na spotkania, urodziny i imprezy okolicznościowe.",
+    "Parrot, dawna pijalnia rumu w Schodach przy Placu Solnym 13. Improwizacja w poniedziałki, pub quizy we wtorki i czwartki, bar otwarty w piątki i soboty, weekendowe rezerwacje nawet na 40–50 osób.",
   openGraph: {
-    title: "Parrot — sala spotkań w Schodach",
-    description: "Dawna pijalnia rumu, dziś kameralna sala na spotkania i imprezy okolicznościowe. Plac Solny 13, Wrocław.",
+    title: "Parrot — druga sala Schodów",
+    description: "Kameralnie, ale z pulsem imprezy za ścianą. Bar w piątki i soboty, rezerwacje na 40–50 osób. Plac Solny 13, Wrocław.",
     type: "website",
     locale: "pl_PL",
   },
 };
 
+const TYDZIEN = [
+  { dzien: "poniedziałek", co: "Improwizacja teatralna", opis: "Sala zamienia się w małą scenę. Komedia improwizowana z bliska, bez czwartej ściany i bez dystansu.", tag: "scena" },
+  { dzien: "wtorek", co: "Pub quiz", opis: "Drużyny przy stołach, pytania z każdej dziedziny i rywalizacja, która potrafi rozgrzać bardziej niż parkiet.", tag: "quiz" },
+  { dzien: "czwartek", co: "Pub quiz", opis: "Druga odsłona tygodnia — ten sam rytuał, nowe pytania. Dobry wstęp do weekendu.", tag: "quiz" },
+  { dzien: "piątek – sobota", co: "Bar Parrota otwarty", opis: "W tygodniu bar śpi, w weekend budzi się razem z salą. Tu odbywają się największe rezerwacje Schodów.", tag: "bar" },
+];
+
 const OKAZJE = [
-  {
-    title: "Urodziny i jubileusze",
-    text: "Własny kąt z dala od parkietu, bar pod ręką i czas tylko dla Waszych gości. Tort, toasty i rozmowy, które nie muszą przekrzykiwać muzyki.",
-  },
-  {
-    title: "Spotkania firmowe",
-    text: "Integracja, podsumowanie roku albo kameralna kolacja zespołu — w miejscu z charakterem, w samym sercu miasta, przy Placu Solnym.",
-  },
-  {
-    title: "Wieczory w małym gronie",
-    text: "Spotkanie po latach, wieczór panieński lub kawalerski, rodzinna uroczystość. Parrot lubi towarzystwo, które przychodzi porozmawiać.",
-  },
+  { title: "Urodziny i jubileusze", text: "Własny kąt, bar pod ręką i goście, którzy nie muszą przekrzykiwać muzyki — choć jej puls czuć tuż za ścianą." },
+  { title: "Spotkania firmowe", text: "Integracja albo podsumowanie roku w miejscu z charakterem, kilka kroków od wrocławskiego Rynku." },
+  { title: "Wieczory w małym gronie", text: "Spotkanie po latach, wieczór panieński lub kawalerski, rodzinna uroczystość. Parrot lubi towarzystwo, które przychodzi porozmawiać." },
 ];
 
 export default function ParrotPage() {
@@ -45,87 +43,150 @@ export default function ParrotPage() {
       </header>
 
       <section className="parrot-hero">
-        <div className="parrot-hero-text">
-          <p className="parrot-kicker">druga sala · dawna pijalnia rumu</p>
+        <div className="parrot-hero-photo" data-depth="0" aria-hidden>
+          <img src={RUM_2_PHOTO} alt="" />
+        </div>
+        <div className="parrot-hero-shade" data-depth="1" aria-hidden />
+        <p className="parrot-ghost" data-depth="2" aria-hidden>PARROT</p>
+        <div className="parrot-hero-inner" data-depth="4">
+          <p className="parrot-eyebrow">druga sala · dawna pijalnia rumu</p>
           <h1>Parrot</h1>
           <p className="parrot-lead">
-            Za schodami, z dala od parkietu, jest sala, na którą do dziś mówi się
-            po prostu Parrot. Kiedyś pijalnia rumu, dziś miejsce spotkań —
-            ciepłe, kameralne i stworzone do długich wieczorów w dobrym towarzystwie.
+            Kameralna sala za schodami — nie odizolowana od imprezy,
+            tylko o jeden oddech od niej. W tygodniu scena i quizy,
+            w weekend własny bar i największe rezerwacje Schodów.
           </p>
+          <ul className="parrot-facts">
+            <li><strong>pt – sob</strong> bar otwarty</li>
+            <li><strong>40–50</strong> osób na rezerwacji</li>
+            <li><strong>pn · wt · czw</strong> impro i quizy</li>
+          </ul>
           <div className="parrot-cta">
             <a className="parrot-btn" href={VENUE.phoneHref}>Zadzwoń: {VENUE.phoneDisplay}</a>
-            <Link className="parrot-btn parrot-btn--ghost" href="/rezerwacja">Formularz rezerwacji</Link>
+            <Link className="parrot-btn parrot-btn--ghost" href="/rezerwacja?strefa=parrot">Zarezerwuj salę</Link>
           </div>
         </div>
-        <div className="parrot-hero-bird" aria-hidden>
+        <div className="parrot-hero-bird" data-depth="5" aria-hidden>
           <ParrotBird />
         </div>
+        <div className="parrot-pulse" aria-hidden><span /></div>
       </section>
 
-      <section className="parrot-section parrot-story">
-        <h2>Skąd ta papuga?</h2>
-        <div className="parrot-columns">
-          <p>
-            Nazwa została po czasach, gdy w tej sali królował rum — trunek
-            karaibskich portów, marynarzy i papug siadających na ramieniu.
-            Bar się zmienił, lokal przeszedł remont, a Parrot został:
-            w nazwie, w pamięci stałych gości i w charakterze tego miejsca.
+      <section className="parrot-week">
+        <div className="parrot-wrap">
+          <h2>Tydzień w Parrocie</h2>
+          <p className="parrot-week-lead">
+            Bar Parrota w tygodniu jest zamknięty — sala żyje wtedy wydarzeniami.
+            Otwiera się w piątki i soboty, gdy Parrot przejmuje weekend.
           </p>
-          <p>
-            Dziś to spokojniejsza strona Schodów. Zamiast klubowego zgiełku —
-            stoły, przy których dobrze się siedzi, światło, przy którym dobrze
-            się rozmawia, i bar, który zna się na koktajlach. Jeśli główna sala
-            gra do rana, Parrot opowiada historie.
-          </p>
+          <ol className="parrot-ledger">
+            {TYDZIEN.map((d) => (
+              <li key={d.dzien} className={`parrot-row parrot-row--${d.tag}`}>
+                <span className="parrot-day">{d.dzien}</span>
+                <span className="parrot-what">{d.co}</span>
+                <span className="parrot-desc">{d.opis}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
+      <section className="parrot-weekend">
+        <p className="parrot-ghost parrot-ghost--weekend" aria-hidden>40–50</p>
+        <div className="parrot-wrap parrot-weekend-grid">
+          <div>
+            <h2>Weekend należy do Parrota</h2>
+            <p>
+              To tutaj w piątki i soboty siadają największe grupy Schodów —
+              rezerwacje nawet na <strong>40–50 osób</strong>. Klimat jest bardziej
+              kameralny niż na parkiecie, ale nie odcięty od imprezy:
+              muzykę i energię głównej sali czuć tuż obok, a własny bar
+              sprawia, że nie trzeba po nic wychodzić.
+            </p>
+            <p>
+              Urodziny, firmowa integracja, wieczór w dużym gronie —
+              Parrot daje grupie własną przestrzeń i zostawia drzwi
+              uchylone na resztę nocy.
+            </p>
+            <div className="parrot-cta">
+              <Link className="parrot-btn" href="/rezerwacja?strefa=parrot">Rezerwacja na weekend</Link>
+              <a className="parrot-btn parrot-btn--ghost" href={VENUE.phoneHref}>{VENUE.phoneDisplay}</a>
+            </div>
+          </div>
+          <figure className="parrot-weekend-photo">
+            <img src={RUM_1_PHOTO} alt="Gablota rumów w sali Parrot, m.in. Botran i Malteco" loading="lazy" />
+            <figcaption>Gablota rumów — pamiątka po dawnej pijalni.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="parrot-story">
+        <div className="parrot-wrap">
+          <h2>Skąd ta papuga?</h2>
+          <div className="parrot-columns">
+            <p>
+              Nazwa została po czasach, gdy w tej sali królował rum — trunek
+              karaibskich portów, marynarzy i papug siadających na ramieniu.
+              Bar się zmienił, lokal przeszedł remont, a Parrot został:
+              w nazwie, w pamięci stałych gości i w charakterze tego miejsca.
+            </p>
+            <p>
+              Dziś to spokojniejsza strona Schodów, ale nie cicha.
+              W poniedziałki gra tu improwizacja, we wtorki i czwartki
+              drużyny walczą w pub quizach, a w weekend sala wypełnia się
+              największymi rezerwacjami lokalu. Jeśli główna sala gra do rana,
+              Parrot opowiada historie — przy własnym barze.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section className="parrot-rum">
-        <div className="parrot-rum-inner">
+        <div className="parrot-wrap">
           <h2>Gablota rumów</h2>
           <p className="parrot-rum-lead">
             Po pijalni rumu została nie tylko nazwa. W Parrocie stoi gablota
             z kolekcją butelek z Karaibów i Ameryki Łacińskiej: Zacapa i Botran
             z Gwatemali, Diplomatico z Wenezueli, Dictador z Kolumbii,
             Havana Club i Matusalem z Kuby, Flor de Caña z Nikaragui,
-            Saint James z Martyniki czy Barbancourt z Haiti. Przyjdźcie
-            obejrzeć ją z bliska, najlepiej z kieliszkiem w ręku.
+            Saint James z Martyniki czy Barbancourt z Haiti.
           </p>
           <div className="parrot-gallery">
-            <figure><img src={RUM_1_PHOTO} alt="Półka gabloty rumów w Parrocie, m.in. Botran i Malteco" loading="lazy" /></figure>
-            <figure><img src={RUM_2_PHOTO} alt="Diplomatico Ambassador w drewnianej skrzynce i kolejne rumy w gablocie Parrota" loading="lazy" /></figure>
-            <figure><img src={RUM_3_PHOTO} alt="Rumy Relicario, Presidente i Puntacana w ciemnej gablocie Parrota" loading="lazy" /></figure>
-            <figure><img src={RUM_4_PHOTO} alt="Półka z rumami Borgoe, Cruzan i Compagnie des Indes w Parrocie" loading="lazy" /></figure>
+            <figure className="parrot-gallery-main">
+              <img src={RUM_3_PHOTO} alt="Rumy Relicario, Presidente i Puntacana w ciemnej gablocie Parrota" loading="lazy" />
+            </figure>
+            <figure>
+              <img src={RUM_4_PHOTO} alt="Półka z rumami Borgoe, Cruzan i Compagnie des Indes w Parrocie" loading="lazy" />
+            </figure>
+            <figure>
+              <img src={RUM_2_PHOTO} alt="Diplomatico Ambassador w drewnianej skrzynce i kolejne rumy w gablocie Parrota" loading="lazy" />
+            </figure>
           </div>
         </div>
       </section>
 
-      <section className="parrot-section">
-        <h2>Na jakie okazje?</h2>
-        <div className="parrot-cards">
-          {OKAZJE.map((o) => (
-            <article key={o.title} className="parrot-card">
-              <h3>{o.title}</h3>
-              <p>{o.text}</p>
-            </article>
-          ))}
+      <section className="parrot-occasions">
+        <div className="parrot-wrap">
+          <h2>Na jakie okazje?</h2>
+          <div className="parrot-occasion-list">
+            {OKAZJE.map((o, i) => (
+              <article key={o.title} className={i === 1 ? "parrot-occasion parrot-occasion--offset" : "parrot-occasion"}>
+                <h3>{o.title}</h3>
+                <p>{o.text}</p>
+              </article>
+            ))}
+          </div>
+          <ul className="parrot-list">
+            <li><strong>Bar pt–sob</strong> — w weekend Parrot ma własny, otwarty bar; w tygodniu sala działa w rytmie wydarzeń.</li>
+            <li><strong>Do 40–50 osób</strong> — weekendowe rezerwacje grupowe to specjalność tej sali.</li>
+            <li><strong>Kameralnie, nie w izolacji</strong> — własna przestrzeń, a puls imprezy głównej sali tuż za ścianą.</li>
+            <li><strong>Centrum miasta</strong> — Plac Solny 13, kilka kroków od wrocławskiego Rynku.</li>
+          </ul>
+          <p className="parrot-note">
+            Termin, układ sali i szczegóły wieczoru ustalamy indywidualnie —
+            zadzwoń, a dopasujemy Parrota do Waszej okazji.
+          </p>
         </div>
-      </section>
-
-      <section className="parrot-section parrot-offer">
-        <h2>Co znajdziecie w Parrocie</h2>
-        <ul className="parrot-list">
-          <li><strong>Osobna sala</strong> — własna przestrzeń dla Waszej grupy, z dala od głównego parkietu.</li>
-          <li><strong>Bar Schodów</strong> — koktajle autorskie i klasyki, wino, piwo i karta bezalkoholowa; rum oczywiście też się znajdzie.</li>
-          <li><strong>Kawa i ciasta</strong> — w dzień Parrot działa w rytmie klubokawiarni, więc spotkanie może zacząć się od kawy i sernika.</li>
-          <li><strong>Centrum miasta</strong> — Plac Solny 13, kilka kroków od wrocławskiego Rynku; goście trafią bez mapy.</li>
-        </ul>
-        <p className="parrot-note">
-          Termin, układ sali i szczegóły wieczoru ustalamy indywidualnie —
-          zadzwoń, a dopasujemy Parrota do Waszej okazji.
-        </p>
       </section>
 
       <section className="parrot-final">
@@ -134,7 +195,7 @@ export default function ParrotPage() {
         <p>Opowiedz nam o swoim spotkaniu — oddzwonimy z propozycją terminu i szczegółów.</p>
         <div className="parrot-cta">
           <a className="parrot-btn" href={VENUE.phoneHref}>{VENUE.phoneDisplay}</a>
-          <Link className="parrot-btn parrot-btn--ghost" href="/rezerwacja">Rezerwacja online</Link>
+          <Link className="parrot-btn parrot-btn--ghost" href="/rezerwacja?strefa=parrot">Rezerwacja online</Link>
         </div>
         <p className="parrot-address">{VENUE.address} · <Link href="/">klubokawiarnia Schody</Link></p>
       </section>

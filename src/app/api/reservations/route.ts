@@ -4,7 +4,7 @@ import { saveReservation } from "@/lib/store";
 import { VENUE, warsawToday } from "@/lib/venue";
 
 export const dynamic = "force-dynamic";
-const ZONES = new Set(["sala_glowna", "antresola_schody", "loza_sofy", "parkiet_house"]);
+const ZONES = new Set(["sala_glowna", "antresola_schody", "loza_sofy", "parkiet_house", "parrot"]);
 export async function POST(req: Request) {
   if (rateLimited(`res:${clientIp(req)}`, 10, 3600_000)) {
     return NextResponse.json({ error: "Za dużo prób. Zadzwoń: 512 599 169." }, { status: 429 });
@@ -30,7 +30,7 @@ export async function POST(req: Request) {
     const nowTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Warsaw", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
     if (time <= nowTime) return NextResponse.json({ error: "Ta godzina już dziś minęła. Wybierz późniejszą." }, { status: 400 });
   }
-  if (!Number.isInteger(guests) || guests < 1 || guests > 30) return NextResponse.json({ error: "Liczba gości: od 1 do 30." }, { status: 400 });
+  if (!Number.isInteger(guests) || guests < 1 || guests > 50) return NextResponse.json({ error: "Liczba gości: od 1 do 50." }, { status: 400 });
   if (!ZONES.has(zone)) return NextResponse.json({ error: "Wybierz strefę." }, { status: 400 });
   const saved = await saveReservation({
     id: crypto.randomUUID().slice(0, 8), created_at: new Date().toISOString(),

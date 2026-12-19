@@ -27,6 +27,7 @@ export const EVENT_ZONES = [
   { id: "antresola_schody", label: "Antresola / schody" },
   { id: "loza_sofy", label: "Loża / sofy" },
   { id: "parkiet_house", label: "Parkiet house" },
+  { id: "parrot", label: "Sala Parrot" },
 ] as const;
 export const EVENT_MOODS = [
   { id: "kultura", label: "Kultura" },
@@ -35,9 +36,11 @@ export const EVENT_MOODS = [
   { id: "kawa", label: "Kawa w dzień" },
 ] as const;
 
+/** Wersja seeda wydarzeń: starszy zapis w Blob ustępuje aktualnemu rytmowi tygodnia. */
+export const EVENTS_SEED_VERSION = 2;
 export const SEED_EVENTS: VenueEvent[] = [
-  { id: "impro", title: "Improwizacja", detail: "Scena otwarta dla komedii improwizowanej. Przyjdź wcześniej po stolik przy antresoli.", time: "", date: "", weekdays: [1], mood: "kultura", zone: "antresola_schody", tone: "velvet", showInCalendar: true },
-  { id: "quiz", title: "Pub quiz", detail: "Drużyny, pytania i deska przekąsek do dzielenia. Zapisy przy barze.", time: "", date: "", weekdays: [2], mood: "quiz", zone: "sala_glowna", tone: "walnut", showInCalendar: true },
+  { id: "impro", title: "Improwizacja", detail: "Komedia improwizowana w sali Parrot. Przyjdź wcześniej po dobre miejsce.", time: "", date: "", weekdays: [1], mood: "kultura", zone: "parrot", tone: "velvet", showInCalendar: true },
+  { id: "quiz", title: "Pub quiz", detail: "Pub quiz w sali Parrot: drużyny, pytania i deska przekąsek do dzielenia. Zapisy przy barze.", time: "", date: "", weekdays: [2, 4], mood: "quiz", zone: "parrot", tone: "walnut", showInCalendar: true },
   { id: "live", title: "Muzyka na żywo", detail: "Koncerty i jam session w środku tygodnia. Daty ogłaszamy na bieżąco.", time: "", date: "", weekdays: [3, 4], mood: "kultura", zone: "loza_sofy", tone: "velvet", showInCalendar: false },
   { id: "house", title: "House do rana", detail: "DJ-e, parkiet i kula dyskotekowa. Gramy do 04:00.", time: "", date: "", weekdays: [5, 6], mood: "weekend", zone: "parkiet_house", tone: "bordeaux", showInCalendar: true },
 ];
