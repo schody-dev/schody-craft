@@ -5,6 +5,7 @@ import { VENUE } from "@/lib/venue";
 const ZONES = [
   { id: "sala_glowna", label: "Sala główna" }, { id: "antresola_schody", label: "Antresola / schody" },
   { id: "loza_sofy", label: "Loża / sofy" }, { id: "parkiet_house", label: "Parkiet house" },
+  { id: "parrot", label: "Sala Parrot" },
 ];
 export default function ReservationForm() {
   const [form, setForm] = useState({ date: "", time: "19:00", guests: 2, zone: "sala_glowna", mood: "", name: "", phone: "", email: "", note: "", website: "" });
@@ -53,7 +54,7 @@ export default function ReservationForm() {
           ))}
         </div></div>
       <div className="field"><label htmlFor="r-guests">Liczba gości</label>
-        <input id="r-guests" type="number" inputMode="numeric" min={1} max={30} required
+        <input id="r-guests" type="number" inputMode="numeric" min={1} max={50} required
           value={form.guests} onChange={(e) => set("guests", Number(e.target.value))} /></div>
       <h2 style={{ fontSize: "1.8rem", margin: "30px 0 16px" }}>Dane kontaktowe</h2>
       <div className="field"><label htmlFor="r-name">Imię</label>

@@ -1,96 +1,177 @@
-/* Parrot — inny świat niż strona główna: śmietankowy papier, głęboka zieleń,
-   mosiądz, rumowy bursztyn i czerwień ary. Serif Fraunces zamiast Antona. */
+/* Parrot — inny świat niż strona główna: głęboka zieleń i ciemne drewno
+   gabloty rumów, mosiądz, bursztyn, czerwień ary. Serif Fraunces.
+   Epic-design: warstwy depth 0–5 w hero, ghost typography, clip-path
+   reveal zdjęć, puls imprezy za ścianą. Tylko transform/opacity/clip-path. */
 .parrot{
-  --paper:#f6ecd9; --paper-2:#efe0c4; --ink:#2c2118; --ink-soft:#5a4633;
-  --green:#173d2c; --green-2:#1f5139; --brass:#a87b2f; --rum:#b45a1b;
-  --ara:#c93b2e; --ara-blue:#1d6fb8;
-  background:
-    radial-gradient(900px 480px at 85% -80px, rgba(242,179,61,.35), transparent 60%),
-    radial-gradient(700px 520px at -120px 38%, rgba(31,81,57,.16), transparent 60%),
-    linear-gradient(180deg, var(--paper), var(--paper-2));
+  --paper:#f3e7cf; --paper-2:#ead9b8; --ink:#2c2118; --ink-soft:#54402c;
+  --green:#122e21; --green-2:#1c4a34; --wood:#1d1006; --wood-2:#2a180a;
+  --brass:#c49a4a; --rum:#c96a24; --ara:#d94335; --ara-blue:#2a7fc4; --gold:#f2b33d;
+  background:linear-gradient(180deg,var(--paper),var(--paper-2));
   color:var(--ink);
   font-family:Georgia,"Times New Roman",serif;
-  min-height:100svh;
+  min-height:100svh; overflow-x:clip;
 }
-.parrot h1,.parrot h2,.parrot h3{font-family:var(--font-parrot),Georgia,serif;font-weight:560;letter-spacing:.01em}
+.parrot h1,.parrot h2,.parrot h3{font-family:var(--font-parrot),Georgia,serif;font-weight:560;letter-spacing:.01em;text-wrap:balance}
 .parrot a{color:inherit}
+.parrot ::selection{background:var(--ara);color:#fff8ee}
+.parrot-wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 .parrot-top{display:flex;justify-content:space-between;align-items:center;gap:16px;
-  max-width:1120px;margin:0 auto;padding:22px 20px;
-  border-bottom:1px solid rgba(168,123,47,.45)}
+  padding:20px;max-width:1120px;margin:0 auto}
 .parrot-mark{letter-spacing:.22em;white-space:nowrap;text-transform:uppercase;font-size:.78rem;color:var(--ink-soft)}
 .parrot-back{white-space:nowrap;text-decoration:none;font-style:italic;color:var(--green-2)}
-.parrot-back:hover{text-decoration:underline}
+.parrot-back:hover{text-decoration:underline;text-underline-offset:4px}
 .parrot-back:focus-visible,.parrot-btn:focus-visible{outline:3px solid var(--ara);outline-offset:3px}
 
-.parrot-hero{max-width:1120px;margin:0 auto;padding:56px 20px 40px;
-  display:grid;gap:32px;align-items:center}
-@media(min-width:820px){.parrot-hero{grid-template-columns:1.25fr .75fr;padding-top:84px}}
-.parrot-kicker{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:var(--rum);margin:0 0 14px}
-.parrot-hero h1{font-size:clamp(4.4rem,15vw,9.5rem);line-height:.95;margin:0;color:var(--green);
-  font-style:italic}
-.parrot-lead{font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.65;color:var(--ink-soft);
-  max-width:34em;margin:22px 0 30px}
-.parrot-hero-bird{justify-self:center;width:min(320px,72vw);
-  filter:drop-shadow(0 24px 34px rgba(44,33,24,.28));animation:parrot-sway 7s ease-in-out infinite}
+/* HERO — ciemne drewno, zdjęcie depth-0, ghost depth-2, treść depth-4, ara depth-5 */
+.parrot-hero{position:relative;isolation:isolate;overflow:hidden;color:var(--paper);
+  background:linear-gradient(160deg,var(--green) 0%,var(--wood) 78%);
+  padding:64px 20px 72px}
+.parrot-hero-photo{position:absolute;inset:0;z-index:-3}
+.parrot-hero-photo img{width:100%;height:112%;object-fit:cover;object-position:72% 40%;
+  filter:saturate(1.05) brightness(.82)}
+.parrot-hero-shade{position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(90deg,rgba(10,26,18,.94) 0%,rgba(18,46,33,.82) 46%,rgba(29,16,6,.38) 100%),
+             linear-gradient(0deg,rgba(29,16,6,.88),transparent 46%)}
+.parrot-ghost{position:absolute;z-index:-1;right:-.04em;bottom:-.16em;margin:0;
+  font-family:var(--font-parrot),Georgia,serif;font-style:italic;font-weight:700;
+  font-size:clamp(7rem,24vw,19rem);line-height:.8;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(242,179,61,.34);pointer-events:none}
+.parrot-hero-inner{position:relative;max-width:1120px;margin:0 auto}
+.parrot-eyebrow{letter-spacing:.3em;text-transform:uppercase;font-size:.8rem;color:var(--gold);margin:0 0 10px}
+.parrot-hero h1{font-size:clamp(4.6rem,15vw,10rem);line-height:.92;margin:0;font-style:italic;color:#f8efdb;
+  text-shadow:0 18px 44px rgba(0,0,0,.45)}
+.parrot-lead{font-size:clamp(1.15rem,2.6vw,1.45rem);line-height:1.65;color:#ecdcbc;
+  max-width:33em;margin:24px 0 28px}
+.parrot-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px;padding:0}
+.parrot-facts li{border:1px solid rgba(196,154,74,.65);border-radius:999px;
+  padding:9px 16px;font-size:1rem;color:#f3e7cf;background:rgba(18,46,33,.55)}
+.parrot-facts strong{color:var(--gold);font-family:var(--font-parrot),Georgia,serif}
+.parrot-hero-bird{position:absolute;right:max(20px,calc(50% - 560px));bottom:26px;
+  width:min(210px,34vw);filter:drop-shadow(0 24px 34px rgba(0,0,0,.5));
+  animation:parrot-sway 7s ease-in-out infinite}
 .parrot-hero-bird svg{width:100%;height:auto;display:block}
 @keyframes parrot-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg) translateY(-8px)}}
+/* puls imprezy za ścianą: cienka linia rytmu u dołu hero */
+.parrot-pulse{position:absolute;left:0;right:0;bottom:0;height:5px;overflow:hidden;
+  background:linear-gradient(90deg,var(--ara),var(--gold),var(--ara-blue),var(--ara))}
+.parrot-pulse span{position:absolute;inset:0;background:rgba(18,46,33,.55);
+  transform-origin:left;animation:parrot-pulse 1.8s ease-in-out infinite}
+@keyframes parrot-pulse{0%,100%{transform:scaleX(.12)}50%{transform:scaleX(.88)}}
 
 .parrot-cta{display:flex;gap:14px;flex-wrap:wrap}
-.parrot a.parrot-btn{color:var(--paper)}
-.parrot a.parrot-btn--ghost{color:var(--green)}
+.parrot a.parrot-btn{color:#fff8ee}
+.parrot a.parrot-btn--ghost{color:inherit}
 .parrot-btn{display:inline-block;padding:15px 26px;border-radius:999px;text-decoration:none;
-  background:var(--green);color:var(--paper);font-size:1.05rem;
-  box-shadow:0 12px 26px rgba(23,61,44,.32);transition:transform .25s ease,background .25s ease}
-.parrot-btn:hover{transform:translateY(-2px);background:var(--green-2)}
-.parrot-btn--ghost{background:transparent;color:var(--green);border:1.5px solid var(--brass);box-shadow:none}
-.parrot-btn--ghost:hover{background:rgba(168,123,47,.14)}
+  background:var(--ara);color:#fff8ee;font-size:1.05rem;min-height:52px;
+  box-shadow:0 14px 30px rgba(0,0,0,.35);transition:transform .25s ease,background .25s ease}
+.parrot-btn:hover{transform:translateY(-2px);background:#e04c3d}
+.parrot-btn--ghost{background:transparent;border:1.5px solid var(--brass);box-shadow:none;color:var(--green)}
+.parrot-hero .parrot-btn--ghost,.parrot-weekend .parrot-btn--ghost{color:var(--paper)}
+.parrot-btn--ghost:hover{background:rgba(196,154,74,.18)}
 
-.parrot-section{max-width:1120px;margin:0 auto;padding:44px 20px}
-.parrot-section h2{font-size:clamp(2rem,5.4vw,3.2rem);color:var(--green);margin:0 0 22px}
-.parrot-section h2::after{content:"";display:block;width:84px;height:4px;margin-top:14px;
-  border-radius:2px;background:linear-gradient(90deg,var(--ara),#f2b33d,var(--ara-blue))}
-.parrot-columns{display:grid;gap:20px;font-size:1.12rem;line-height:1.75;color:var(--ink-soft)}
-@media(min-width:820px){.parrot-columns{grid-template-columns:1fr 1fr;gap:44px}}
-.parrot-columns p{margin:0}
+.parrot h2{font-size:clamp(2.1rem,5.6vw,3.4rem);margin:0 0 20px;color:var(--green)}
+.parrot h2::after{content:"";display:block;width:88px;height:5px;margin-top:16px;border-radius:3px;
+  background:linear-gradient(90deg,var(--ara),var(--gold),var(--ara-blue))}
+
+/* TYDZIEŃ — księga wieczorów, nie karty */
+.parrot-week{padding:64px 0 56px}
+.parrot-week-lead{font-size:1.18rem;line-height:1.7;color:var(--ink-soft);max-width:44em;margin:0 0 34px}
+.parrot-ledger{list-style:none;margin:0;padding:0;border-top:2px solid var(--green)}
+.parrot-row{display:grid;gap:4px 28px;padding:24px 6px;border-bottom:1px solid rgba(168,123,47,.55);
+  transition:background .25s ease,transform .25s ease}
+.parrot-row:hover{background:rgba(255,250,238,.6);transform:translateX(6px)}
+@media(min-width:820px){.parrot-row{grid-template-columns:190px 300px 1fr;align-items:baseline}}
+.parrot-day{font-style:italic;color:var(--rum);font-size:1.08rem;letter-spacing:.04em}
+.parrot-what{font-family:var(--font-parrot),Georgia,serif;font-size:clamp(1.5rem,3.4vw,2.1rem);
+  color:var(--green);line-height:1.15}
+.parrot-row--bar .parrot-what{color:var(--ara)}
+.parrot-desc{line-height:1.65;color:var(--ink-soft);font-size:1.06rem;max-width:38em}
+
+/* WEEKEND — ciemna scena, wielkie 40–50 */
+.parrot-weekend{position:relative;overflow:hidden;color:var(--paper);
+  background:linear-gradient(150deg,var(--wood-2),var(--wood) 60%,var(--green) 135%);
+  padding:72px 0 76px}
+.parrot-weekend h2{color:#f8efdb}
+.parrot-ghost--weekend{top:-.12em;bottom:auto;right:-.02em;font-size:clamp(8rem,26vw,20rem);
+  -webkit-text-stroke:1.5px rgba(217,67,53,.4)}
+.parrot-weekend-grid{position:relative;display:grid;gap:40px}
+@media(min-width:900px){.parrot-weekend-grid{grid-template-columns:1.15fr .85fr;align-items:center}}
+.parrot-weekend p{font-size:1.16rem;line-height:1.75;color:#ecdcbc;max-width:38em}
+.parrot-weekend strong{color:var(--gold)}
+.parrot-weekend .parrot-cta{margin-top:30px}
+.parrot-weekend-photo{margin:0;transform:rotate(1.6deg)}
+.parrot-weekend-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
+  border:1px solid rgba(242,179,61,.45);border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.parrot-weekend-photo figcaption{font-style:italic;color:#d9c49a;margin-top:12px;font-size:.98rem}
+
+/* HISTORIA */
+.parrot-story{padding:64px 0 8px}
+.parrot-columns{display:grid;gap:20px;font-size:1.12rem;line-height:1.78;color:var(--ink-soft)}
+@media(min-width:820px){.parrot-columns{grid-template-columns:1fr 1fr;gap:48px}}
+.parrot-columns p{margin:0;max-width:36em}
 .parrot-columns p:first-of-type::first-letter{font-family:var(--font-parrot),Georgia,serif;
   font-size:3.1em;float:left;line-height:.82;padding:6px 12px 0 0;color:var(--ara)}
 
-.parrot-cards{display:grid;gap:18px}
-@media(min-width:820px){.parrot-cards{grid-template-columns:repeat(3,1fr)}}
-.parrot-card{background:rgba(255,250,238,.72);border:1px solid rgba(168,123,47,.5);
-  border-radius:18px;padding:26px 24px;box-shadow:0 16px 34px rgba(44,33,24,.12)}
-.parrot-card h3{margin:0 0 12px;font-size:1.45rem;color:var(--green)}
-.parrot-card p{margin:0;line-height:1.7;color:var(--ink-soft)}
+/* GABLOTA — asymetryczna galeria */
+.parrot-rum{background:linear-gradient(180deg,#241407,#150b03 70%,#241407);color:#f3e3cf;
+  margin-top:56px;padding:64px 0 72px}
+.parrot-rum h2{color:#f6ecd9}
+.parrot-rum-lead{font-size:1.12rem;line-height:1.78;color:#e5d3b3;max-width:52em;margin:0 0 34px}
+.parrot-gallery{display:grid;gap:16px}
+@media(min-width:820px){
+  .parrot-gallery{grid-template-columns:1.35fr .85fr;grid-template-rows:1fr 1fr}
+  .parrot-gallery-main{grid-row:span 2}
+}
+.parrot-gallery figure{margin:0;border:1px solid rgba(242,179,61,.35);border-radius:14px;overflow:hidden;
+  box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.parrot-gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3;
+  transition:transform .6s ease}
+.parrot-gallery figure:hover img{transform:scale(1.04)}
+@media(min-width:820px){.parrot-gallery-main img{aspect-ratio:auto;min-height:100%}}
 
-.parrot-list{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:52em}
-.parrot-list li{padding:18px 4px;border-bottom:1px dashed rgba(168,123,47,.55);
-  font-size:1.12rem;line-height:1.65;color:var(--ink-soft)}
+/* OKAZJE — redakcyjna lista z przesunięciem, nie siatka kart */
+.parrot-occasions{padding:64px 0 24px}
+.parrot-occasion-list{display:grid;gap:8px;margin-bottom:40px}
+.parrot-occasion{padding:26px 0;border-bottom:1px dashed rgba(168,123,47,.6);max-width:46em}
+.parrot-occasion h3{margin:0 0 10px;font-size:clamp(1.5rem,3.6vw,2rem);color:var(--green);font-style:italic}
+.parrot-occasion p{margin:0;line-height:1.72;color:var(--ink-soft);font-size:1.08rem}
+@media(min-width:820px){.parrot-occasion--offset{margin-left:18%}}
+.parrot-list{list-style:none;margin:0;padding:0;max-width:54em}
+.parrot-list li{padding:17px 4px;border-bottom:1px dashed rgba(168,123,47,.55);
+  font-size:1.1rem;line-height:1.65;color:var(--ink-soft)}
 .parrot-list strong{color:var(--ink)}
-.parrot-note{font-style:italic;color:var(--rum);font-size:1.1rem;margin-top:22px}
+.parrot-note{font-style:italic;color:var(--rum);font-size:1.12rem;margin-top:24px}
 
 .parrot-final{max-width:1120px;margin:24px auto 0;padding:64px 20px 84px;text-align:center;
   border-top:1px solid rgba(168,123,47,.45)}
 .parrot-final-bird{width:110px;height:auto;margin:0 auto 8px;display:block}
-.parrot-final h2{font-size:clamp(2.4rem,7vw,4.2rem);color:var(--green);margin:0 0 14px;font-style:italic}
+.parrot-final h2{font-size:clamp(2.4rem,7vw,4.2rem);margin:0 0 14px;font-style:italic}
+.parrot-final h2::after{margin-inline:auto}
 .parrot-final p{color:var(--ink-soft);font-size:1.15rem;line-height:1.65;max-width:36em;margin:0 auto 28px}
 .parrot-final .parrot-cta{justify-content:center}
+.parrot-final .parrot-btn--ghost{color:var(--green)}
 .parrot-address{margin-top:36px!important;font-size:1rem!important}
 .parrot-address a{color:var(--green-2)}
 
-@media (prefers-reduced-motion:reduce){
-  .parrot-hero-bird{animation:none}
-  .parrot-btn{transition:none}
+/* scroll-driven: parallax ghost i clip reveal zdjęć (epic-design, CSS only) */
+@supports (animation-timeline: view()){
+  .parrot-ghost{animation:parrot-drift linear both;animation-timeline:view();
+    animation-range:entry 0% exit 100%}
+  @keyframes parrot-drift{from{transform:translateY(34px)}to{transform:translateY(-34px)}}
+  .parrot-gallery figure,.parrot-weekend-photo{
+    animation:parrot-birth linear both;animation-timeline:view();
+    animation-range:entry 0% entry 85%}
+  @keyframes parrot-birth{
+    from{clip-path:inset(14% 6% 14% 6% round 14px);opacity:.35}
+    to{clip-path:inset(0 0 0 0 round 14px);opacity:1}}
+  .parrot-row{animation:parrot-row-in linear both;animation-timeline:view();
+    animation-range:entry 0% entry 70%}
+  @keyframes parrot-row-in{from{opacity:.25;transform:translateX(-18px)}to{opacity:1;transform:none}}
 }
 
-/* gablota: ciemne drewno i bursztyn, jak na zdjęciach kolekcji */
-.parrot-rum{background:linear-gradient(180deg,#241407,#180d04 70%,#241407);color:#f3e3cf;margin-top:20px}
-.parrot-rum-inner{max-width:1120px;margin:0 auto;padding:56px 20px 64px}
-.parrot-rum h2{font-size:clamp(2rem,5.4vw,3.2rem);color:#f6ecd9;margin:0 0 18px}
-.parrot-rum h2::after{content:"";display:block;width:84px;height:4px;margin-top:14px;border-radius:2px;
-  background:linear-gradient(90deg,var(--ara),#f2b33d,var(--ara-blue))}
-.parrot-rum-lead{font-size:1.12rem;line-height:1.75;color:#e5d3b3;max-width:52em;margin:0 0 30px}
-.parrot-gallery{display:grid;gap:16px}
-@media(min-width:820px){.parrot-gallery{grid-template-columns:1fr 1fr}}
-.parrot-gallery figure{margin:0;border:1px solid rgba(242,179,61,.35);border-radius:14px;overflow:hidden;
-  box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.parrot-gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+@media (prefers-reduced-motion:reduce){
+  .parrot-hero-bird,.parrot-pulse span{animation:none}
+  .parrot-ghost,.parrot-gallery figure,.parrot-weekend-photo,.parrot-row{animation:none}
+  .parrot-btn,.parrot-row,.parrot-gallery img{transition:none}
+  .parrot-row:hover{transform:none}
+}
