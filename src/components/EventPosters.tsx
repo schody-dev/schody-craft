@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { EVENTS, nextEvent } from "@/lib/events";
 
 export default function EventPosters({ compact = false }: { compact?: boolean }) {
@@ -14,8 +14,8 @@ export default function EventPosters({ compact = false }: { compact?: boolean })
         const date = isNext ? next.dateISO : "";
         const href = `/rezerwacja?${new URLSearchParams({ ...(date ? { data: date } : {}), klimat: e.mood, strefa: e.zone })}`;
         return (
-          <article key={e.id} className={`frame frame--${e.tone} poster reveal ${isNext ? "poster--today" : ""}`}
-            style={{ transform: compact ? undefined : `translateY(${i % 2 ? 18 : 0}px)` }}>
+          <article key={e.id} className={`frame frame--${e.tone} poster reveal depth-3 ${isNext ? "poster--today" : ""}`} data-depth="3"
+            style={{ "--i": i, transform: compact ? undefined : `translateY(${i % 2 ? 18 : 0}px)` } as CSSProperties}>
             {isNext && <span className="today-badge">{next.inDays === 0 ? "Dziś" : next.inDays === 1 ? "Jutro" : `Za ${next.inDays} dni`}</span>}
             <p className="day">{e.dayLabel}</p>
             <h3>{e.title}</h3>

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import ReservationForm from "@/components/ReservationForm";
 import { RESERVATION_PHOTO } from "@/lib/photos";
 import { VENUE } from "@/lib/venue";
+import SceneFX from "@/components/SceneFX";
 export const metadata: Metadata = { title: "Rezerwacja" };
 export default function Page() {
   return (
     <section className="scene wrap">
+      <SceneFX word="STOLIK" tone="blue" />
       <div className="letterbox" aria-hidden />
       <div className="split">
         <div>
@@ -17,7 +19,7 @@ export default function Page() {
             <ReservationForm />
           </div>
         </div>
-        <div className="frame frame--photo photo-tall parallax reveal">
+        <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={RESERVATION_PHOTO} alt="Bar z neonem w Schodach" loading="lazy" />
         </div>

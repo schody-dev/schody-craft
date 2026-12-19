@@ -3,12 +3,14 @@ import Link from "next/link";
 import MenuBoard from "@/components/MenuBoard";
 import { readMenu } from "@/lib/store";
 import { MENU_PHOTO } from "@/lib/photos";
+import SceneFX from "@/components/SceneFX";
 export const metadata: Metadata = { title: "Menu" };
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const menu = await readMenu();
   return (
     <section className="scene wrap">
+      <SceneFX word="KARTA" tone="coral" />
       <div className="letterbox" aria-hidden />
       <div className="split">
         <div>
@@ -18,7 +20,7 @@ export default async function Page() {
           <MenuBoard initial={menu} />
           <p style={{ marginTop: 26 }}><Link className="btn btn--brass" href="/rezerwacja">Zarezerwuj stolik i spróbuj na miejscu</Link></p>
         </div>
-        <div className="frame frame--photo photo-tall parallax reveal">
+        <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={MENU_PHOTO} alt="Espresso podawane w Schodach" loading="lazy" />
         </div>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import EventPosters from "@/components/EventPosters";
 import MenuBoard from "@/components/MenuBoard";
 import DiscoLights from "@/components/DiscoLights";
+import SceneFX from "@/components/SceneFX";
 import { readMenu } from "@/lib/store";
 import { CONTACT_PHOTO, HERO_PHOTO, MENU_PHOTO } from "@/lib/photos";
 import { VENUE } from "@/lib/venue";
@@ -12,17 +13,19 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-bars hero-bars--top" aria-hidden />
-        <div className="hero-photo parallax">
+        <div className="hero-bars hero-bars--top depth-5" data-depth="5" aria-hidden />
+        <div className="hero-photo parallax depth-0" data-depth="0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={HERO_PHOTO} alt="Wnętrze klubokawiarni Schody po remoncie" fetchPriority="high" />
         </div>
-        <div className="hero-shade" aria-hidden />
+        <div className="hero-shade depth-1" data-depth="1" aria-hidden />
+        <div className="fx-glow fx-glow--hero" data-depth="1" aria-hidden />
+        <div className="fx-stairs" data-depth="2" aria-hidden><span /><span /><span /><span /><span /></div>
         <DiscoLights />
-        <div className="hero-inner">
+        <div className="hero-inner depth-4" data-depth="4">
           <p className="hero-kicker">Klubokawiarnia · Plac Solny 13</p>
           <h1>SCHODY<em>.</em></h1>
-          <p className="hero-sub">Kawa w dzień, kultura wieczorem, house do rana.</p>
+          <p className="hero-sub"><span className="w w--day">Kawa</span> w dzień, <span className="w w--eve">kultura</span> wieczorem, <span className="w w--night">house</span> do rana.</p>
           <div className="hero-cta">
             <Link className="btn btn--brass" href="/rezerwacja">Zarezerwuj stolik</Link>
             <Link className="btn btn--ghost" href="/wydarzenia">Rytm tygodnia</Link>
@@ -32,10 +35,10 @@ export default async function Home() {
             <a href={VENUE.phoneHref}>{VENUE.phoneDisplay}</a>
           </div>
         </div>
-        <div className="hero-bars hero-bars--bottom" aria-hidden />
+        <div className="hero-bars hero-bars--bottom depth-5" data-depth="5" aria-hidden />
       </section>
 
-      <div className="ticker" aria-hidden>
+      <div className="ticker depth-5" data-depth="5" aria-hidden>
         <div className="ticker-track">
           {Array.from({ length: 2 }).map((_, i) => (
             <span key={i}>Kawa w dzień&ensp;·&ensp;Kultura wieczorem&ensp;·&ensp;House do 04:00&ensp;·&ensp;Plac Solny 13&ensp;·&ensp;</span>
@@ -43,6 +46,7 @@ export default async function Home() {
         </div>
       </div>
       <section className="scene wrap">
+        <SceneFX word="SCENA" />
         <div className="letterbox" aria-hidden />
         <h2 className="scene-title">Najbliższa <em>scena</em></h2>
         <p className="lead">Tydzień w Schodach ma swój scenariusz: improwizacja, quiz,
@@ -52,8 +56,9 @@ export default async function Home() {
       </section>
 
       <section className="scene wrap">
+        <SceneFX word="KAWA" tone="coral" />
         <div className="split">
-          <div className="frame frame--photo photo-tall parallax reveal">
+          <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={MENU_PHOTO} alt="Espresso podawane w Schodach" loading="lazy" />
           </div>
@@ -68,8 +73,9 @@ export default async function Home() {
       </section>
 
       <section className="scene wrap">
+        <SceneFX word="04:00" />
         <div className="split split--flip">
-          <div className="frame frame--photo photo-wide parallax reveal">
+          <div className="frame frame--photo photo-wide parallax reveal reveal--clip depth-3" data-depth="3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={CONTACT_PHOTO} alt="Wejście do Schodów przy Placu Solnym 13" loading="lazy" />
           </div>
