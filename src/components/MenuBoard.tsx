@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { CATEGORIES, type MenuCategory, type MenuItem } from "@/lib/menu";
 
 const fmt = new Intl.NumberFormat("pl-PL", { style: "currency", currency: "PLN", maximumFractionDigits: 0 });
@@ -25,10 +25,10 @@ export default function MenuBoard({ initial, preview = false }: { initial: MenuI
           ))}
         </div>
       )}
-      <div className="frame frame--paper menu-card reveal">
+      <div className="frame frame--paper menu-card reveal depth-3" data-depth="3">
         {shown.length === 0 && <p>Karta jest chwilowo pusta — zapytaj przy barze.</p>}
-        {shown.map((i) => (
-          <div key={i.id} className={`menu-item ${i.is_available ? "" : "unavailable"}`}>
+        {shown.map((i, idx) => (
+          <div key={i.id} className={`menu-item reveal-item ${i.is_available ? "" : "unavailable"}`} style={{ "--i": idx } as CSSProperties}>
             <div><h3>{i.name}</h3>{i.description && <p>{i.description}</p>}
               {!i.is_available && <p><strong>Chwilowo niedostępne</strong></p>}</div>
             <span className="price">{fmt.format(i.price_pln)}</span>

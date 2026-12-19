@@ -85,5 +85,5 @@ export default function DiscoLights() {
     };
   }, []);
 
-  return <canvas ref={ref} className="disco" aria-hidden />;
+  return <canvas ref={ref} className="disco depth-5" data-depth="5" aria-hidden />;
 }

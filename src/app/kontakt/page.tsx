@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_PHOTO } from "@/lib/photos";
 import { VENUE } from "@/lib/venue";
+import SceneFX from "@/components/SceneFX";
 export const metadata: Metadata = { title: "Kontakt" };
 export default function Page() {
   return (
     <section className="scene wrap">
+      <SceneFX word="SOLNY" tone="coral" />
       <div className="letterbox" aria-hidden />
       <h1 className="scene-title">Plac Solny <em>13</em></h1>
       <div className="split" style={{ marginTop: 30 }}>
         <div>
-          <div className="frame frame--photo photo-wide parallax reveal">
+          <div className="frame frame--photo photo-wide parallax reveal reveal--clip depth-3" data-depth="3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={CONTACT_PHOTO} alt="Wejście do Schodów przy Placu Solnym 13" loading="lazy" />
           </div>
