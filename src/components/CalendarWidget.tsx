@@ -37,7 +37,9 @@ export default function CalendarWidget({ events }: { events: VenueEvent[] }) {
     return { y: next.getUTCFullYear(), m: next.getUTCMonth() };
   });
 
-  const selectedEvents = eventsOnDate(events, selected);
+  const calendarEvents = useMemo(
+    () => events.filter((e) => e.showInCalendar !== false), [events]);
+  const selectedEvents = eventsOnDate(calendarEvents, selected);
   const selectedLabel = new Intl.DateTimeFormat("pl-PL", {
     weekday: "long", day: "numeric", month: "long", timeZone: "UTC",
   }).format(new Date(`${selected}T12:00:00Z`));
@@ -63,7 +65,7 @@ export default function CalendarWidget({ events }: { events: VenueEvent[] }) {
         {cells.map((dateISO, i) => {
           if (!dateISO) return <span key={`blank-${i}`} aria-hidden />;
           const wd = weekdayOfISO(dateISO);
-          const dayEvents = eventsOnDate(events, dateISO);
+          const dayEvents = eventsOnDate(calendarEvents, dateISO);
           const bold = (BOLD_WEEKDAYS as readonly number[]).includes(wd);
           const dayNum = Number(dateISO.slice(8));
           const names = dayEvents.map((e) => e.title).join(", ");

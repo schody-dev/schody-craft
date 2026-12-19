@@ -97,14 +97,14 @@ export default function AdminPanel() {
       <h2 className="scene-title" style={{ fontSize: "2.4rem", marginTop: 44 }}>Wydarzenia</h2>
       <p className="lead" style={{ marginBottom: 20 }}>
         Wydarzenia tygodniowe powtarzają się co tydzień, jednorazowe mają konkretną datę.
-        Po zapisie pojawiają się w kalendarzu na stronie głównej i na plakatach.
+        Po zapisie pojawiają się na plakatach, a te z zaznaczoną opcją także w kalendarzu na stronie głównej.
       </p>
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 22 }}>
         <button className="btn btn--brass" type="button" onClick={saveEvents}>Zapisz wydarzenia</button>
         <button className="btn btn--ghost" type="button" onClick={() =>
           setEvents((xs) => [...xs, {
             id: crypto.randomUUID(), title: "Nowe wydarzenie", detail: "", time: "20:00",
-            date: warsawTodayISO(), weekdays: [], mood: "kultura", zone: "sala_glowna", tone: "velvet",
+            date: warsawTodayISO(), weekdays: [], mood: "kultura", zone: "sala_glowna", tone: "velvet", showInCalendar: true,
           }])}>
           Dodaj wydarzenie</button>
       </div>
@@ -170,6 +170,11 @@ export default function AdminPanel() {
                 <option value="walnut">Ciemny</option>
               </select></div>
           </div>
+          <label className="check">
+            <input type="checkbox" checked={e.showInCalendar !== false}
+              onChange={(ev) => patchEvent(e.id, { showInCalendar: ev.target.checked })} />
+            Pokazuj w kalendarzu na stronie głównej
+          </label>
           <button className="btn btn--ghost btn--small" type="button"
             onClick={() => setEvents((xs) => xs.filter((x) => x.id !== e.id))}>Usuń wydarzenie</button>
         </div>
