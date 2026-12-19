@@ -22,7 +22,7 @@ export default async function Page() {
         </div>
         <div className="frame frame--photo photo-tall parallax reveal reveal--clip depth-3" data-depth="3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={SHELF_PHOTO} alt="Półka barowa Schodów z piwami rzemieślniczymi i cydrem" loading="lazy" />
+          <img src={SHELF_PHOTO} alt="Podświetlana półka ginów w barze Schodów" loading="lazy" />
         </div>
       </div>
     </section>
