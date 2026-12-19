@@ -1,4 +1,4 @@
-export const MENU_SEED_VERSION = 2;
+export const MENU_SEED_VERSION = 3;
 export type MenuCategory = "kawa_herbata" | "sezonowe" | "autorskie" | "klasyki" | "klasyki_0" | "mocktaile" | "zestawy" | "wino" | "piwo" | "shoty_likiery" | "softy" | "ciasta" | "na_wynos";
 export type MenuItem = {
   id: string; category: MenuCategory; name: string; description: string;
@@ -495,8 +495,8 @@ export const SEED_MENU: MenuItem[] = [
  {
   "id": "kozel-lezak-4-6",
   "category": "piwo",
-  "name": "Kozel Ležák 4,6%",
-  "description": "beczkowe 0,3/0,5",
+  "name": "Kozel jasny Ležák 4,6%",
+  "description": "z kranu 0,3/0,5",
   "price": "14/16",
   "is_available": true,
   "sort_order": 55
@@ -505,7 +505,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "ksiazece-zote-pszeniczne-4-9",
   "category": "piwo",
   "name": "Książęce Złote Pszeniczne 4,9%",
-  "description": "beczkowe 0,3/0,5",
+  "description": "z kranu 0,3/0,5",
   "price": "15/17",
   "is_available": true,
   "sort_order": 56
@@ -514,7 +514,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "ksiazece-ipa-5-4",
   "category": "piwo",
   "name": "Książęce IPA 5,4%",
-  "description": "beczkowe 0,3/0,5",
+  "description": "z kranu 0,3/0,5",
   "price": "15/17",
   "is_available": true,
   "sort_order": 57
@@ -550,7 +550,7 @@ export const SEED_MENU: MenuItem[] = [
   "id": "piwo-rzemieslnicze",
   "category": "piwo",
   "name": "Piwo rzemieślnicze",
-  "description": "zapytaj obsługę o wybór",
+  "description": "alko/bezalko, zapytaj obsługę o wybór",
   "price": "22",
   "is_available": true,
   "sort_order": 61
@@ -727,13 +727,22 @@ export const SEED_MENU: MenuItem[] = [
   "sort_order": 80
  },
  {
+  "id": "miodownik",
+  "category": "ciasta",
+  "name": "Miodownik",
+  "description": "porcja z witryny",
+  "price": "20",
+  "is_available": true,
+  "sort_order": 81
+ },
+ {
   "id": "kawa-ziarnista-maa-czarna-brazylia-patrocinio",
   "category": "na_wynos",
   "name": "Kawa ziarnista Mała Czarna — Brazylia Patrocinio",
   "description": "100% arabica 83 SCA, orzech laskowy, syrop klonowy, migdały; mała/duża paczka",
   "price": "55/170",
   "is_available": true,
-  "sort_order": 81
+  "sort_order": 82
  },
  {
   "id": "kawa-ziarnista-runty-roaster-honduras-la-valentina",
@@ -742,7 +751,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "",
   "price": "65",
   "is_available": true,
-  "sort_order": 82
+  "sort_order": 83
  },
  {
   "id": "kawa-ziarnista-runty-roaster-runty-elf",
@@ -751,7 +760,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "edycja świąteczna",
   "price": "65",
   "is_available": true,
-  "sort_order": 83
+  "sort_order": 84
  },
  {
   "id": "herbata-moomin-teministeriet-mama-quince",
@@ -760,7 +769,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 84
+  "sort_order": 85
  },
  {
   "id": "herbata-moomin-teministeriet-papa-grey",
@@ -769,7 +778,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 85
+  "sort_order": 86
  },
  {
   "id": "herbata-moomin-teministeriet-rooibos-red-berries",
@@ -778,7 +787,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 86
+  "sort_order": 87
  },
  {
   "id": "herbata-moomin-teministeriet-green-tea-raspberry",
@@ -787,7 +796,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 87
+  "sort_order": 88
  },
  {
   "id": "herbata-moomin-teministeriet-rooibos-cranberry",
@@ -796,7 +805,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 88
+  "sort_order": 89
  },
  {
   "id": "herbata-moomin-teministeriet-green-tea-chokeberry",
@@ -805,7 +814,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 89
+  "sort_order": 90
  },
  {
   "id": "herbata-moomin-teministeriet-little-my-lemon",
@@ -814,7 +823,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 90
+  "sort_order": 91
  },
  {
   "id": "herbata-moomin-teministeriet-green-tea-bilberry",
@@ -823,7 +832,7 @@ export const SEED_MENU: MenuItem[] = [
   "description": "puszka",
   "price": "80",
   "is_available": true,
-  "sort_order": 91
+  "sort_order": 92
  },
  {
   "id": "kombucha-majestea",
@@ -832,43 +841,43 @@ export const SEED_MENU: MenuItem[] = [
   "description": "butelka 250 ml, zapytaj o smaki",
   "price": "15",
   "is_available": true,
-  "sort_order": 92
+  "sort_order": 93
  },
  {
   "id": "cydr-bevvy-podlaski-klasyczny",
   "category": "na_wynos",
   "name": "Cydr Bevvy Podlaski Klasyczny",
-  "description": "zapytaj obsługę o cenę",
-  "price": "",
+  "description": "4,5%",
+  "price": "20",
   "is_available": true,
-  "sort_order": 93
+  "sort_order": 94
  },
  {
   "id": "cydr-bevvy-podlaski-miodowy",
   "category": "na_wynos",
   "name": "Cydr Bevvy Podlaski Miodowy",
-  "description": "półsłodki, zapytaj obsługę o cenę",
-  "price": "",
+  "description": "półsłodki, 4,5%",
+  "price": "20",
   "is_available": true,
-  "sort_order": 94
+  "sort_order": 95
  },
  {
   "id": "cider-zero-bevvy-podlaski-wisniowy",
   "category": "na_wynos",
   "name": "Cider Zero Bevvy Podlaski Wiśniowy",
-  "description": "330 ml, zapytaj obsługę o cenę",
-  "price": "",
+  "description": "330 ml, 0%",
+  "price": "20",
   "is_available": true,
-  "sort_order": 95
+  "sort_order": 96
  },
  {
   "id": "cider-zero-bevvy-podlaski-klasyczny",
   "category": "na_wynos",
   "name": "Cider Zero Bevvy Podlaski Klasyczny",
-  "description": "330 ml, zapytaj obsługę o cenę",
-  "price": "",
+  "description": "330 ml, 0%",
+  "price": "20",
   "is_available": true,
-  "sort_order": 96
+  "sort_order": 97
  }
 ];
 export function validateMenu(items: unknown): MenuItem[] | null {
