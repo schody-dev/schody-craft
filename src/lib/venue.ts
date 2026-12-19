@@ -12,6 +12,11 @@ export const VENUE = {
     { days: "piątek – sobota", time: "10:00–04:00" },
     { days: "niedziela", time: "10:00–22:00" },
   ],
+  christmas: {
+    closed: ["2026-12-24", "2026-12-25", "2026-12-26"],
+    label: "Święta: 24–26.12 zamknięte",
+    detail: "Wracamy 27.12. Wesołych Świąt!",
+  },
   nye: {
     date: "2026-12-31",
     label: "Sylwester w Schodach — czw. 31.12, 20:00",
@@ -24,6 +29,12 @@ export function warsawToday(now = new Date()): string {
 }
 export function nyeVisible(now = new Date()): boolean {
   return warsawToday(now) <= VENUE.nye.date;
+}
+export function christmasVisible(now = new Date()): boolean {
+  return warsawToday(now) <= VENUE.christmas.closed[VENUE.christmas.closed.length - 1];
+}
+export function isClosedDate(date: string): boolean {
+  return (VENUE.christmas.closed as readonly string[]).includes(date);
 }
 
 /** Happy Hours: piątek i sobota 18:00–21:00 (Europe/Warsaw). */

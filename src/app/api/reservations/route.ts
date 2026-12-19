@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { clientIp, rateLimited } from "@/lib/rate-limit";
 import { saveReservation } from "@/lib/store";
-import { VENUE, warsawToday } from "@/lib/venue";
+import { VENUE, isClosedDate, warsawToday } from "@/lib/venue";
 
 export const dynamic = "force-dynamic";
 const ZONES = new Set(["sala_glowna", "antresola_schody", "loza_sofy", "parkiet_house", "parrot"]);
@@ -19,6 +19,9 @@ export async function POST(req: Request) {
   const guests = Number(b.guests); const zone = String(b.zone ?? "");
   const mood = String(b.mood ?? "").trim().slice(0, 60);
   const note = String(b.note ?? "").trim().slice(0, 500);
+  if (isClosedDate(date)) {
+    return NextResponse.json({ error: "24–26.12 lokal jest zamknięty na święta. Zapraszamy od 27.12 — zadzwoń: 512 599 169." }, { status: 400 });
+  }
   if (date === VENUE.nye.date) {
     return NextResponse.json({ error: "31.12 to biletowany wieczór sylwestrowy z Odra Vice. Zwykłe rezerwacje nie obowiązują — zadzwoń: 512 599 169." }, { status: 400 });
   }

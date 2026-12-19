@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT_PHOTO } from "@/lib/photos";
-import { VENUE } from "@/lib/venue";
+import { VENUE, christmasVisible } from "@/lib/venue";
 import SceneFX from "@/components/SceneFX";
 export const metadata: Metadata = { title: "Kontakt" };
 export default function Page() {
@@ -27,6 +27,7 @@ export default function Page() {
           <ul className="hours">
             {VENUE.hours.map((h) => <li key={h.days}><span>{h.days}</span><strong>{h.time}</strong></li>)}
           </ul>
+          {christmasVisible() && <p style={{ marginTop: 16 }}><strong>{VENUE.christmas.label}.</strong> {VENUE.christmas.detail}</p>}
         </div>
       </div>
       <div className="frame map-frame reveal" style={{ marginTop: 34 }}>
