@@ -26,7 +26,6 @@ export default function SchodyLogo({ className }: { className?: string }) {
           {letter}
         </text>
       ))}
-      <circle cx="158" cy="62" r="4" fill="#f2543f" />
     </svg>
   );
 }
