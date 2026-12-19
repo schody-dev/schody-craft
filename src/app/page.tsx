@@ -67,7 +67,7 @@ export default async function Home() {
               a zobaczysz, co gra, i zarezerwujesz stolik na tę datę.</p>
             <p style={{ marginTop: 26 }}><Link className="btn btn--ghost" href="/wydarzenia">Plakaty wydarzeń</Link></p>
           </div>
-          <CalendarWidget events={events} />
+          <CalendarWidget events={events.filter((e) => e.showInCalendar !== false)} />
         </div>
       </section>
 

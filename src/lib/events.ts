@@ -10,6 +10,8 @@ export type VenueEvent = {
   weekdays: number[];
   mood: string;
   zone: string;
+  /** false = wydarzenie widoczne na plakatach, ale poza widżetem kalendarza. */
+  showInCalendar: boolean;
   tone: "velvet" | "bordeaux" | "walnut";
 };
 
@@ -34,10 +36,10 @@ export const EVENT_MOODS = [
 ] as const;
 
 export const SEED_EVENTS: VenueEvent[] = [
-  { id: "impro", title: "Improwizacja", detail: "Scena otwarta dla komedii improwizowanej. Przyjdź wcześniej po stolik przy antresoli.", time: "", date: "", weekdays: [1], mood: "kultura", zone: "antresola_schody", tone: "velvet" },
-  { id: "quiz", title: "Pub quiz", detail: "Drużyny, pytania i deska przekąsek do dzielenia. Zapisy przy barze.", time: "", date: "", weekdays: [2], mood: "quiz", zone: "sala_glowna", tone: "walnut" },
-  { id: "live", title: "Muzyka na żywo", detail: "Koncerty i jam session w środku tygodnia. Daty ogłaszamy na bieżąco.", time: "", date: "", weekdays: [3, 4], mood: "kultura", zone: "loza_sofy", tone: "velvet" },
-  { id: "house", title: "House do rana", detail: "DJ-e, parkiet i kula dyskotekowa. Gramy do 04:00.", time: "", date: "", weekdays: [5, 6], mood: "weekend", zone: "parkiet_house", tone: "bordeaux" },
+  { id: "impro", title: "Improwizacja", detail: "Scena otwarta dla komedii improwizowanej. Przyjdź wcześniej po stolik przy antresoli.", time: "", date: "", weekdays: [1], mood: "kultura", zone: "antresola_schody", tone: "velvet", showInCalendar: true },
+  { id: "quiz", title: "Pub quiz", detail: "Drużyny, pytania i deska przekąsek do dzielenia. Zapisy przy barze.", time: "", date: "", weekdays: [2], mood: "quiz", zone: "sala_glowna", tone: "walnut", showInCalendar: true },
+  { id: "live", title: "Muzyka na żywo", detail: "Koncerty i jam session w środku tygodnia. Daty ogłaszamy na bieżąco.", time: "", date: "", weekdays: [3, 4], mood: "kultura", zone: "loza_sofy", tone: "velvet", showInCalendar: false },
+  { id: "house", title: "House do rana", detail: "DJ-e, parkiet i kula dyskotekowa. Gramy do 04:00.", time: "", date: "", weekdays: [5, 6], mood: "weekend", zone: "parkiet_house", tone: "bordeaux", showInCalendar: true },
 ];
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -78,6 +80,9 @@ export function validateEvents(items: unknown): VenueEvent[] | null {
       mood: String(r.mood ?? "kultura").trim().slice(0, 60) || "kultura",
       zone: zones.has(String(r.zone)) ? String(r.zone) : "sala_glowna",
       tone: tones.has(String(r.tone)) ? (r.tone as VenueEvent["tone"]) : "velvet",
+      // Starsze zapisy bez flagi: domyślnie w kalendarzu, poza seedem „live"
+      // (muzyka na żywo jest rzadka) — jawny zapis z panelu zawsze wygrywa.
+      showInCalendar: typeof r.showInCalendar === "boolean" ? r.showInCalendar : id !== "live",
     });
   }
   return out;
