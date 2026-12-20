@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Fraunces } from "next/font/google";
 import ParrotBird from "@/components/ParrotBird";
 import { VENUE } from "@/lib/venue";
-import { RUM_1_PHOTO, RUM_2_PHOTO, RUM_3_PHOTO, RUM_4_PHOTO } from "@/lib/parrot-photos";
+import { PARROT_ROOM_PHOTO, PARROT_ROOM2_PHOTO, PARROT_CABINET_PHOTO, PARROT_DETAIL_PHOTO } from "@/lib/parrot-photos";
 import "./parrot.css";
 
 const fraunces = Fraunces({ subsets: ["latin", "latin-ext"], variable: "--font-parrot", display: "swap" });
@@ -44,7 +44,7 @@ export default function ParrotPage() {
 
       <section className="parrot-hero">
         <div className="parrot-hero-photo" data-depth="0" aria-hidden>
-          <img src={RUM_2_PHOTO} alt="" />
+          <img src={PARROT_ROOM_PHOTO} alt="" />
         </div>
         <div className="parrot-hero-shade" data-depth="1" aria-hidden />
         <p className="parrot-ghost" data-depth="2" aria-hidden>PARROT</p>
@@ -113,8 +113,8 @@ export default function ParrotPage() {
             </div>
           </div>
           <figure className="parrot-weekend-photo">
-            <img src={RUM_1_PHOTO} alt="Gablota rumów w sali Parrot, m.in. Botran i Malteco" loading="lazy" />
-            <figcaption>Gablota rumów — pamiątka po dawnej pijalni.</figcaption>
+            <img src={PARROT_ROOM2_PHOTO} alt="Sala Parrot: stoliki, kanapy, lampy i gablota rumów" loading="lazy" />
+            <figcaption>Sala Parrot od strony parkietu.</figcaption>
           </figure>
         </div>
       </section>
@@ -152,13 +152,13 @@ export default function ParrotPage() {
           </p>
           <div className="parrot-gallery">
             <figure className="parrot-gallery-main">
-              <img src={RUM_3_PHOTO} alt="Rumy Relicario, Presidente i Puntacana w ciemnej gablocie Parrota" loading="lazy" />
+              <img src={PARROT_CABINET_PHOTO} alt="Cała gablota rumów w sali Parrot, cztery podświetlane półki" loading="lazy" />
             </figure>
             <figure>
-              <img src={RUM_4_PHOTO} alt="Półka z rumami Borgoe, Cruzan i Compagnie des Indes w Parrocie" loading="lazy" />
+              <img src={PARROT_DETAIL_PHOTO} alt="Dolna półka gabloty: Bundaberg, Doorly’s, Samaroli i Captain Morgan Private Stock" loading="lazy" />
             </figure>
             <figure>
-              <img src={RUM_2_PHOTO} alt="Diplomatico Ambassador w drewnianej skrzynce i kolejne rumy w gablocie Parrota" loading="lazy" />
+              <img src={PARROT_ROOM_PHOTO} alt="Sala Parrot z barami i stolikami pod żyrandolem" loading="lazy" />
             </figure>
           </div>
         </div>
