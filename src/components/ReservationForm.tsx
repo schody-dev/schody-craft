@@ -31,7 +31,7 @@ export default function ReservationForm() {
     try {
       const r = await fetch("/api/reservations", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) });
       const d = await r.json().catch(() => ({}));
-      if (r.ok) { setState("ok"); setMessage("Rezerwacja przyjęta. Potwierdzimy ją telefonicznie."); }
+      if (r.ok) { setState("ok"); setMessage(`Rezerwacja przyjęta na ${form.date}, ${form.time}. Oddzwonimy z potwierdzeniem — jeśli rezerwacja jest na dziś albo sprawa jest pilna, zadzwoń: ${VENUE.phoneDisplay}.`); }
       else if (d.fallback) { setState("fallback"); setMessage("Zapis online jest chwilowo niedostępny. Wyślij gotową wiadomość SMS albo zadzwoń."); }
       else { setState("error"); setMessage(d.error || "Coś poszło nie tak. Zadzwoń: 512 599 169."); }
     } catch { setState("fallback"); setMessage("Brak połączenia. Wyślij gotową wiadomość SMS albo zadzwoń."); }

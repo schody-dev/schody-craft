@@ -7,7 +7,7 @@ import CalendarWidget from "@/components/CalendarWidget";
 import ParrotBird from "@/components/ParrotBird";
 import { readEvents, readMenu } from "@/lib/store";
 import { CONTACT_PHOTO, HERO_PHOTO, SHELF_LOW_PHOTO } from "@/lib/photos";
-import { VENUE } from "@/lib/venue";
+import { VENUE, todayStatusLabel } from "@/lib/venue";
 
 export const dynamic = "force-dynamic";
 export default async function Home() {
@@ -36,7 +36,7 @@ export default async function Home() {
             <Link className="btn btn--ghost" href="/wydarzenia">Rytm tygodnia</Link>
           </div>
           <div className="hero-meta">
-            <span>pt–sob do 04:00</span><span>{VENUE.address}</span>
+            <span>{todayStatusLabel()}</span><span>{VENUE.address}</span>
             <a href={VENUE.phoneHref}>{VENUE.phoneDisplay}</a>
           </div>
         </div>

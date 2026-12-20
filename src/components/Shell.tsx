@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 import { useEffect, useState } from "react";
-import { VENUE, christmasVisible, happyHoursState, nyeVisible } from "@/lib/venue";
+import { VENUE, happyHoursState, seasonalBanner } from "@/lib/venue";
 import SchodyLogo from "@/components/SchodyLogo";
 
 const LINKS = [
@@ -20,20 +20,21 @@ export default function Shell({ children }: { children: React.ReactNode }) {
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);
   }, []);
+  const seasonal = seasonalBanner();
   if (path === "/parrot") {
     return (<><a className="skip" href="#tresc">Przejdź do treści</a><main id="tresc">{children}</main></>);
   }
   return (
     <>
       <a className="skip" href="#tresc">Przejdź do treści</a>
-      {christmasVisible() && (
+      {/* Jeden komunikat czasowy naraz (PFD R0): święta > Happy Hours live > Sylwester > Happy Hours dziś. */}
+      {seasonal === "christmas" ? (
         <div className="nye">{VENUE.christmas.label}. {VENUE.christmas.detail}</div>
-      )}
-      {nyeVisible() && (
+      ) : happy === "live" ? null : seasonal === "nye" ? (
         <div className="nye">{VENUE.nye.label}. {VENUE.nye.detail}{" "}
           <a href={VENUE.phoneHref}>Rezerwacje: {VENUE.phoneDisplay}</a></div>
-      )}
-      {happy !== "off" && (
+      ) : null}
+      {happy !== "off" && (seasonal === null || happy === "live") && seasonal !== "christmas" && (
         <div className={`happy-bar${happy === "live" ? " happy-bar--live" : ""}`} role="status">
           {happy === "live"
             ? <><strong>Happy Hours −50% trwa teraz</strong> · dziś do 21:00 · <Link href="/menu">zobacz kartę</Link></>
