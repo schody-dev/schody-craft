@@ -43,7 +43,7 @@ export default function ReservationForm() {
       <div className="field"><label htmlFor="r-date">Data</label>
         <input id="r-date" type="date" required value={form.date} onChange={(e) => set("date", e.target.value)} /></div>
       {isClosed && <div className="frame frame--bordeaux alert" role="alert">
-        24–26.12 lokal jest zamknięty na święta. Zapraszamy od 27.12 — <a href={VENUE.phoneHref}>zadzwoń: {VENUE.phoneDisplay}</a>.</div>}
+        24–25.12 lokal jest zamknięty na święta. Zapraszamy od 26.12 — <a href={VENUE.phoneHref}>zadzwoń: {VENUE.phoneDisplay}</a>.</div>}
       {isNye && <div className="frame frame--bordeaux alert" role="alert">
         31.12 to biletowany wieczór sylwestrowy z Odra Vice (bilety od 60 zł, toast o północy).
         Zwykłe rezerwacje nie obowiązują — <a href={VENUE.phoneHref}>zadzwoń: {VENUE.phoneDisplay}</a>.</div>}

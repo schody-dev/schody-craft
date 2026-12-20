@@ -340,6 +340,7 @@ html,body{overflow-x:clip}
 .calendar-day:hover{transform:translateY(-2px);border-color:var(--brass)}
 .calendar-day.is-bold{font-weight:900;color:var(--cream);border-color:rgba(168,230,245,.65);
   background:rgba(87,200,232,.14)}
+.calendar-day.is-closed{opacity:.45}
 .calendar-day.is-today{outline:3px solid var(--brass-soft);outline-offset:-3px}
 .calendar-day.is-selected{background:var(--bordeaux);border-color:var(--brass-soft);color:var(--cream);
   box-shadow:0 12px 26px rgba(217,58,43,.45)}
