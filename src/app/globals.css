@@ -121,7 +121,9 @@ footer.site{background:var(--walnut);border-top:3px double var(--brass);margin-t
 .photo-wide{aspect-ratio:16/10}
 
 /* menu */
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:26px 0}
+.tabs .btn{min-height:52px;padding:10px 14px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.98rem;line-height:1.2}
+@media(max-width:560px){.tabs{grid-template-columns:repeat(2,1fr)}}
 .menu-card{padding:44px 26px 34px}
 @media(min-width:768px){.menu-card{padding:56px 56px 44px}}
 .menu-item{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px dashed rgba(217,58,43,.45)}
