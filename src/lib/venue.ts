@@ -87,7 +87,9 @@ export function todayStatusLabel(now = new Date()): string {
   if (isClosedDate(today)) {
     return `Dziś zamknięte · ${VENUE.christmas.detail.replace("Wesołych Świąt!", "").trim()}`;
   }
-  if (today === VENUE.nye.date) return "Dziś Sylwester · start 20:00";
+  if (today === VENUE.nye.date) {
+    return mins >= 20 * 60 ? "Sylwester trwa · Odra Vice" : "Dziś Sylwester · start 20:00";
+  }
   const close = CLOSE_MINUTES[weekday];
   if (mins < 10 * 60) return `Dziś otwieramy o 10:00 · czynne do ${closeLabel(close)}`;
   if (mins < close) return `Otwarte dziś do ${closeLabel(close)}`;
@@ -106,5 +108,8 @@ export function happyHoursState(now = new Date()): "off" | "today" | "live" {
   const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
   if (!["Fri", "Sat"].includes(get("weekday"))) return "off";
   const mins = Number(get("hour")) * 60 + Number(get("minute"));
-  return mins >= 18 * 60 && mins < 21 * 60 ? "live" : "today";
+  if (mins >= 18 * 60 && mins < 21 * 60) return "live";
+  // Zapowiedź tylko w dzień, przed startem: po 21:00 i w nocy z poprzedniego
+  // wieczoru pasek „dziś 18:00–21:00” byłby już nieaktualny albo szumem.
+  return mins >= 10 * 60 && mins < 18 * 60 ? "today" : "off";
 }
