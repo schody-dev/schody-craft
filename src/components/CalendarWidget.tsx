@@ -5,6 +5,7 @@ import {
   BOLD_WEEKDAYS, WEEKDAY_LABELS, WEEKDAY_SHORT, eventsOnDate,
   warsawTodayISO, weekdayOfISO, type VenueEvent,
 } from "@/lib/events";
+import { VENUE, isClosedDate } from "@/lib/venue";
 
 const MONTHS = [
   "styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec",
@@ -66,15 +67,19 @@ export default function CalendarWidget({ events }: { events: VenueEvent[] }) {
           if (!dateISO) return <span key={`blank-${i}`} aria-hidden />;
           const wd = weekdayOfISO(dateISO);
           const dayEvents = eventsOnDate(calendarEvents, dateISO);
-          const bold = (BOLD_WEEKDAYS as readonly number[]).includes(wd);
+          const closed = isClosedDate(dateISO);
+          const nye = dateISO === VENUE.nye.date;
+          const bold = !closed && (BOLD_WEEKDAYS as readonly number[]).includes(wd);
           const dayNum = Number(dateISO.slice(8));
-          const names = dayEvents.map((e) => e.title).join(", ");
+          const names = closed ? "zamknięte na święta"
+            : nye ? "Sylwester" : dayEvents.map((e) => e.title).join(", ");
           return (
             <button key={dateISO} type="button"
               className={[
                 "calendar-day",
                 bold ? "is-bold" : "",
-                dayEvents.length ? "has-events" : "",
+                closed ? "is-closed" : "",
+                dayEvents.length || nye ? "has-events" : "",
                 dateISO === todayISO ? "is-today" : "",
                 dateISO === selected ? "is-selected" : "",
               ].join(" ").trim()}
@@ -83,9 +88,9 @@ export default function CalendarWidget({ events }: { events: VenueEvent[] }) {
               title={names || undefined}
               onClick={() => setSelected(dateISO)}>
               <span>{dayNum}</span>
-              {dayEvents.length > 0 && (
+              {(dayEvents.length > 0 || nye) && (
                 <span className="calendar-dots" aria-hidden>
-                  {dayEvents.slice(0, 3).map((e) => <i key={e.id} />)}
+                  {nye ? <i /> : dayEvents.slice(0, 3).map((e) => <i key={e.id} />)}
                 </span>
               )}
             </button>
@@ -98,7 +103,16 @@ export default function CalendarWidget({ events }: { events: VenueEvent[] }) {
       </p>
       <div className="calendar-detail" aria-live="polite">
         <h4>{selectedLabel}{selected === todayISO ? " — dziś" : ""}</h4>
-        {selectedEvents.length === 0 ? (
+        {isClosedDate(selected) ? (
+          <p><strong>{VENUE.christmas.label}.</strong> {VENUE.christmas.detail}</p>
+        ) : selected === VENUE.nye.date ? (
+          <>
+            <p><strong>Sylwester w Schodach · 20:00.</strong> {VENUE.nye.detail}</p>
+            <p style={{ marginTop: 12 }}>
+              <a className="btn btn--small" href={VENUE.phoneHref}>Bilety: {VENUE.phoneDisplay}</a>
+            </p>
+          </>
+        ) : selectedEvents.length === 0 ? (
           <p>Kawa, praca i spokój przy barze. Wybierz dzień z kropką, żeby zobaczyć wydarzenie.</p>
         ) : (
           <ul>

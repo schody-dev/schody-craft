@@ -1,3 +1,5 @@
+import { VENUE, isClosedDate } from "@/lib/venue";
+
 export type VenueEvent = {
   id: string;
   title: string;
@@ -112,6 +114,9 @@ export function eventOnDate(event: VenueEvent, dateISO: string): boolean {
   return event.date ? event.date === dateISO : event.weekdays.includes(weekdayOfISO(dateISO));
 }
 export function eventsOnDate(events: VenueEvent[], dateISO: string): VenueEvent[] {
+  // Święta (zamknięte) i Sylwester (impreza biletowana) kasują zwykły rytm tygodnia:
+  // żaden quiz ani house nie gra 24–25.12 ani 31.12.
+  if (isClosedDate(dateISO) || dateISO === VENUE.nye.date) return [];
   return events.filter((e) => eventOnDate(e, dateISO))
     .sort((a, b) => (a.time || "99:99").localeCompare(b.time || "99:99") || a.title.localeCompare(b.title, "pl"));
 }
@@ -133,25 +138,12 @@ export function nextEvent(
   now = new Date(),
 ): { event: VenueEvent; inDays: number; dateISO: string } | null {
   const todayISO = warsawTodayISO(now);
-  let best: { event: VenueEvent; inDays: number; dateISO: string } | null = null;
-  for (const event of events) {
-    let inDays: number | null = null;
-    if (event.date) {
-      const diff = Math.round(
-        (Date.parse(`${event.date}T12:00:00Z`) - Date.parse(`${todayISO}T12:00:00Z`)) / 86400000,
-      );
-      if (diff >= 0) inDays = diff;
-    } else {
-      const today = warsawWeekday(now);
-      for (const wd of event.weekdays) {
-        const d = (wd - today + 7) % 7;
-        if (inDays === null || d < inDays) inDays = d;
-      }
-    }
-    if (inDays === null) continue;
-    if (!best || inDays < best.inDays) {
-      best = { event, inDays, dateISO: addDaysISO(todayISO, inDays) };
-    }
+  // Dzień po dniu przez eventsOnDate, żeby zamknięte święta i Sylwester
+  // nie zapowiadały quizu ani house'u, których wtedy nie ma.
+  for (let inDays = 0; inDays <= 370; inDays++) {
+    const dateISO = addDaysISO(todayISO, inDays);
+    const [event] = eventsOnDate(events, dateISO);
+    if (event) return { event, inDays, dateISO };
   }
-  return best;
+  return null;
 }

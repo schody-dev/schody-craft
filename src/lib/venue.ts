@@ -13,9 +13,9 @@ export const VENUE = {
     { days: "niedziela", time: "10:00–22:00" },
   ],
   christmas: {
-    closed: ["2026-12-24", "2026-12-25", "2026-12-26"],
-    label: "Święta: 24–26.12 zamknięte",
-    detail: "Wracamy 27.12. Wesołych Świąt!",
+    closed: ["2026-12-24", "2026-12-25"],
+    label: "Święta: 24–25.12 zamknięte",
+    detail: "Wracamy 26.12. Wesołych Świąt!",
   },
   nye: {
     date: "2026-12-31",
@@ -39,6 +39,7 @@ export function isClosedDate(date: string): boolean {
 
 /** Happy Hours: piątek i sobota 18:00–21:00 (Europe/Warsaw). */
 export function happyHoursState(now = new Date()): "off" | "today" | "live" {
+  if (isClosedDate(warsawToday(now))) return "off";
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Warsaw", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   }).formatToParts(now);

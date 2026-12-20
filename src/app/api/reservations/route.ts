@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   const mood = String(b.mood ?? "").trim().slice(0, 60);
   const note = String(b.note ?? "").trim().slice(0, 500);
   if (isClosedDate(date)) {
-    return NextResponse.json({ error: "24–26.12 lokal jest zamknięty na święta. Zapraszamy od 27.12 — zadzwoń: 512 599 169." }, { status: 400 });
+    return NextResponse.json({ error: "24–25.12 lokal jest zamknięty na święta. Zapraszamy od 26.12 — zadzwoń: 512 599 169." }, { status: 400 });
   }
   if (date === VENUE.nye.date) {
     return NextResponse.json({ error: "31.12 to biletowany wieczór sylwestrowy z Odra Vice. Zwykłe rezerwacje nie obowiązują — zadzwoń: 512 599 169." }, { status: 400 });
