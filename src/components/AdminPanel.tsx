@@ -104,7 +104,7 @@ export default function AdminPanel() {
         <button className="btn btn--ghost" type="button" onClick={() =>
           setEvents((xs) => [...xs, {
             id: crypto.randomUUID(), title: "Nowe wydarzenie", detail: "", time: "20:00",
-            date: warsawTodayISO(), weekdays: [], mood: "kultura", zone: "sala_glowna", tone: "velvet", showInCalendar: true,
+            date: warsawTodayISO(), weekdays: [], mood: "kultura", zone: "kanapy", tone: "velvet", showInCalendar: true,
           }])}>
           Dodaj wydarzenie</button>
       </div>

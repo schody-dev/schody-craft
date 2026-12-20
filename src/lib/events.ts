@@ -25,12 +25,16 @@ export const WEEKDAY_SHORT = ["pn", "wt", "śr", "czw", "pt", "sob", "nd"] as co
 export const BOLD_WEEKDAYS = [2, 4, 5, 6] as const;
 
 export const EVENT_ZONES = [
-  { id: "sala_glowna", label: "Sala główna" },
-  { id: "antresola_schody", label: "Antresola / schody" },
-  { id: "loza_sofy", label: "Loża / sofy" },
-  { id: "parkiet_house", label: "Parkiet house" },
-  { id: "parrot", label: "Sala Parrot" },
+  { id: "parrot", label: "Parrot" },
+  { id: "przy_parkiecie", label: "Przy parkiecie" },
+  { id: "przy_barze", label: "Przy barze" },
+  { id: "kanapy", label: "Kanapy" },
 ] as const;
+/** Stare identyfikatory stref (sprzed korekty właściciela) → obecne miejsca. */
+export const LEGACY_ZONES: Record<string, string> = {
+  sala_glowna: "kanapy", antresola_schody: "kanapy",
+  loza_sofy: "kanapy", parkiet_house: "przy_parkiecie",
+};
 export const EVENT_MOODS = [
   { id: "kultura", label: "Kultura" },
   { id: "quiz", label: "Quiz" },
@@ -43,8 +47,8 @@ export const EVENTS_SEED_VERSION = 2;
 export const SEED_EVENTS: VenueEvent[] = [
   { id: "impro", title: "Improwizacja", detail: "Komedia improwizowana w sali Parrot. Przyjdź wcześniej po dobre miejsce.", time: "", date: "", weekdays: [1], mood: "kultura", zone: "parrot", tone: "velvet", showInCalendar: true },
   { id: "quiz", title: "Pub quiz", detail: "Pub quiz w sali Parrot: drużyny, pytania i deska przekąsek do dzielenia. Zapisy przy barze.", time: "", date: "", weekdays: [2, 4], mood: "quiz", zone: "parrot", tone: "walnut", showInCalendar: true },
-  { id: "live", title: "Muzyka na żywo", detail: "Koncerty i jam session w środku tygodnia. Daty ogłaszamy na bieżąco.", time: "", date: "", weekdays: [3, 4], mood: "kultura", zone: "loza_sofy", tone: "velvet", showInCalendar: false },
-  { id: "house", title: "House do rana", detail: "DJ-e, parkiet i kula dyskotekowa. Gramy do 04:00.", time: "", date: "", weekdays: [5, 6], mood: "weekend", zone: "parkiet_house", tone: "bordeaux", showInCalendar: true },
+  { id: "live", title: "Muzyka na żywo", detail: "Koncerty i jam session w środku tygodnia. Daty ogłaszamy na bieżąco.", time: "", date: "", weekdays: [3, 4], mood: "kultura", zone: "kanapy", tone: "velvet", showInCalendar: false },
+  { id: "house", title: "House do rana", detail: "DJ-e, parkiet i kula dyskotekowa. Gramy do 04:00.", time: "", date: "", weekdays: [5, 6], mood: "weekend", zone: "przy_parkiecie", tone: "bordeaux", showInCalendar: true },
 ];
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -83,7 +87,7 @@ export function validateEvents(items: unknown): VenueEvent[] | null {
       id, title, detail, time, date,
       weekdays: date ? [] : weekdays,
       mood: String(r.mood ?? "kultura").trim().slice(0, 60) || "kultura",
-      zone: zones.has(String(r.zone)) ? String(r.zone) : "sala_glowna",
+      zone: zones.has(String(r.zone)) ? String(r.zone) : (LEGACY_ZONES[String(r.zone)] ?? "kanapy"),
       tone: tones.has(String(r.tone)) ? (r.tone as VenueEvent["tone"]) : "velvet",
       // Starsze zapisy bez flagi: domyślnie w kalendarzu, poza seedem „live"
       // (muzyka na żywo jest rzadka) — jawny zapis z panelu zawsze wygrywa.

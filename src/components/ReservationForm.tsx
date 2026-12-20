@@ -3,12 +3,11 @@ import { useEffect, useRef, useState } from "react";
 import { VENUE, isClosedDate } from "@/lib/venue";
 
 const ZONES = [
-  { id: "sala_glowna", label: "Sala główna" }, { id: "antresola_schody", label: "Antresola / schody" },
-  { id: "loza_sofy", label: "Loża / sofy" }, { id: "parkiet_house", label: "Parkiet house" },
-  { id: "parrot", label: "Sala Parrot" },
+  { id: "parrot", label: "Parrot" }, { id: "przy_parkiecie", label: "Przy parkiecie" },
+  { id: "przy_barze", label: "Przy barze" }, { id: "kanapy", label: "Kanapy" },
 ];
 export default function ReservationForm() {
-  const [form, setForm] = useState({ date: "", time: "19:00", guests: 2, zone: "sala_glowna", mood: "", name: "", phone: "", email: "", note: "", website: "" });
+  const [form, setForm] = useState({ date: "", time: "19:00", guests: 2, zone: "kanapy", mood: "", name: "", phone: "", email: "", note: "", website: "" });
   const [state, setState] = useState<"idle" | "sending" | "ok" | "error" | "fallback">("idle");
   const [message, setMessage] = useState("");
   const alertRef = useRef<HTMLDivElement>(null);

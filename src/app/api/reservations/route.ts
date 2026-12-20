@@ -4,7 +4,7 @@ import { saveReservation } from "@/lib/store";
 import { VENUE, isClosedDate, warsawToday } from "@/lib/venue";
 
 export const dynamic = "force-dynamic";
-const ZONES = new Set(["sala_glowna", "antresola_schody", "loza_sofy", "parkiet_house", "parrot"]);
+const ZONES = new Set(["parrot", "przy_parkiecie", "przy_barze", "kanapy"]);
 export async function POST(req: Request) {
   if (rateLimited(`res:${clientIp(req)}`, 10, 3600_000)) {
     return NextResponse.json({ error: "Za dużo prób. Zadzwoń: 512 599 169." }, { status: 429 });
