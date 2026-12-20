@@ -7,7 +7,7 @@ export default function SchodyLogo({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 168 78" role="img" aria-label="Schody" focusable="false">
       <path
-        d="M6 14 H34 V26 H62 V38 H90 V50 H118 V62 H146"
+        d="M6 14 H34 V26 H62 V38 H90 V50 H118 V62 H146 V74 H164"
         fill="none"
         stroke="currentColor"
         strokeWidth="3"
