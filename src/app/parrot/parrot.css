@@ -27,7 +27,7 @@
   background:linear-gradient(160deg,var(--green) 0%,var(--wood) 78%);
   padding:64px 20px 72px}
 .parrot-hero-photo{position:absolute;inset:0;z-index:-3}
-.parrot-hero-photo img{width:100%;height:112%;object-fit:cover;object-position:72% 40%;
+.parrot-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 40%;
   filter:saturate(1.05) brightness(.82)}
 .parrot-hero-shade{position:absolute;inset:0;z-index:-2;
   background:linear-gradient(90deg,rgba(10,26,18,.94) 0%,rgba(18,46,33,.82) 46%,rgba(29,16,6,.38) 100%),
@@ -90,12 +90,12 @@
   padding:72px 0 76px}
 .parrot-weekend h2{color:#f8efdb}
 .parrot-weekend-grid{position:relative;display:grid;gap:40px}
-@media(min-width:900px){.parrot-weekend-grid{grid-template-columns:1.15fr .85fr;align-items:center}}
+@media(min-width:900px){.parrot-weekend-grid{grid-template-columns:1.15fr .85fr;align-items:start}}
 .parrot-weekend p{font-size:1.16rem;line-height:1.75;color:#ecdcbc;max-width:38em}
 .parrot-weekend strong{color:var(--gold)}
 .parrot-weekend .parrot-big{font-family:var(--font-parrot),Georgia,serif;font-size:clamp(2.6rem,7vw,4.2rem);line-height:1;color:var(--gold);display:block;margin:6px 0}
 .parrot-weekend .parrot-cta{margin-top:30px}
-.parrot-weekend-photo{margin:0;transform:rotate(1.6deg)}
+.parrot-weekend-photo{margin:0;align-self:start}
 .parrot-weekend-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;
   border:1px solid rgba(242,179,61,.45);border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
 .parrot-weekend-photo figcaption{font-style:italic;color:#d9c49a;margin-top:12px;font-size:.98rem}
@@ -120,9 +120,9 @@
 }
 .parrot-gallery figure{margin:0;border:1px solid rgba(242,179,61,.35);border-radius:14px;overflow:hidden;
   box-shadow:0 22px 44px rgba(0,0,0,.5)}
-.parrot-gallery img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3;
+.parrot-gallery img{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block;aspect-ratio:4/3;
 }
-@media(min-width:820px){.parrot-gallery-main img{aspect-ratio:auto;min-height:100%}}
+@media(min-width:820px){.parrot-gallery-main img{aspect-ratio:auto;height:100%;object-position:center 42%}}
 
 /* OKAZJE — redakcyjna lista z przesunięciem, nie siatka kart */
 .parrot-occasions{padding:64px 0 24px}
